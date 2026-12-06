@@ -15,11 +15,9 @@ import './App.css'
 
 
 function App() {
-  const [count, setCount] = useState(0)
-
-  const [photos, setPhotos] = useState([]);
-  const addPhoto = (place) => setPhotos(prev => [...prev, { id: Date.now(), place }]);
-  const removePhoto = (id) => setPhotos(prev => prev.filter(p => p.id !== id));
+  const [photos, setPhotos]=useState([]);
+  const addPhoto = (place)=>setPhotos(prev => [...prev, {id: Date.now(), place}]); //with the image given, add it to the list \\ ...prev copies all what we had on the list and add a new one
+  const removePhoto = (id)=>setPhotos(prev => prev.filter(p => p.id !== id)); //filter keeps all we specified (all ids different as id...)
   
     return (
       <div>
@@ -29,28 +27,27 @@ function App() {
         <section className="main">
           <div id='board'>
             prova
-            <Game/>
+            <Game onSelfie={addPhoto}/>
           </div>
 
           <p>Move by clicking or keyboard arrows/ASWD</p>
           <p>Click the place or use WASD/arrows to get into</p>
+
+            <section className='camera'>
+              <h3>Camera roll</h3>
+              {photos.map(p => (
+                <div key={p.id}>
+                  Selfie <span/> 
+                  <button onClick={() => removePhoto(p.id)}>Delete</button>
+                </div>
+              ))}
+              {/* <Camera/> bueno.,.. seria carrete...*/}
+              {/* aqui pues un component amb els diferents selfies i que al tocarlos pues sobri */}
+            </section>
         </section>
 
-        <section className='camera'>
-          <h3>Camera (nose com es diu el carrete...)</h3>
-          {/* <Camera/> bueno.,.. seria carrete...*/}
-          {/* aqui pues un component amb els diferents selfies i que al tocarlos pues sobri */}
-        </section>
 
        <br/>
-
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
       </div>
     );
 }

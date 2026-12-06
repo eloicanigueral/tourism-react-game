@@ -1,4 +1,4 @@
-:root{ --bg: #000; --text: #fff}
+:root{ --bg: #000; --text: #fff; --col: 4;}
 
 body{
   min-height: 100vh;
@@ -27,7 +27,7 @@ h1{
 
 .grid { 
   display: grid; 
-  grid-template-columns: repeat(4, 60px); /*aixo canviar a constants.. NxN (4) iii mida blocs*/ 
+  grid-template-columns: repeat(var(--col), 60px); /*aixo canviar a constants.. NxN (4) iii mida blocs*/ 
 }
 .casella {   
   width: 60px;
