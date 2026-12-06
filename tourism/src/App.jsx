@@ -25,19 +25,19 @@ function App() {
         <p>Take selfies with the Girona emblematic sites</p>
 
         <section className="main">
+          <p>Move by clicking or keyboard arrows/ASWD</p>
+          <p>Click the place or use WASD/arrows to get into</p>
           <div id='board'>
             prova
             <Game onSelfie={addPhoto}/>
           </div>
 
-          <p>Move by clicking or keyboard arrows/ASWD</p>
-          <p>Click the place or use WASD/arrows to get into</p>
 
             <section className='camera'>
               <h3>Camera roll</h3>
               {photos.map(p => (
                 <div key={p.id}>
-                  Selfie <span/> 
+                  Selfie {p.place.name} <span/> 
                   <button onClick={() => removePhoto(p.id)}>Delete</button>
                 </div>
               ))}

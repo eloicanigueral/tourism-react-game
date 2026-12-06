@@ -38,6 +38,6 @@ h1{
   font-size: 40px; /*clar pel ninot q tinc ara.. canviar*/
 }
 .t0 { background: green; }
-.t1 { background: gold; }   /* monument */
+.t10, .t11 { background: gold; }   /* monument */
 .t2 { background: blue; }
 .t3 { background: brown; }

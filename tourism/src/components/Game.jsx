@@ -1,19 +1,22 @@
 import {useState, useEffect} from "react";
 
-// hardcoded map... 0  for green, 1 for monument, 2 for water, 3 for road
+// hardcoded map... // 0 herba, 2 aigua, 3 camí, 10 catedral, 11 pont
 const MAP = [
-    [0,0,1,0],
-    [0,2,0,0],
-    [0,0,0,3],
-    [0,0,0,3],
-    [0,0,0,3],
-]
+    [0, 10, 10, 0],
+    [0, 10, 10, 2],
+    [0, 3,  11, 11],
+  ];
+  
+  const PLACES = {
+    10: { name: "Catedral" },
+    11: { name: "Pont Eiffel" },
+  };
 
 function Game({onSelfie}){
     const [player, setPlayer] = useState({row:0, col:0});  /*delcarem el player.. ii inicialitzem*/
     /*retorna parella player... iii despres cridem setplayer per colocarlo*/
 
-    const onMonument = MAP[player.row][player.col] === 1;
+    const place = PLACES[MAP[player.row][player.col]]; //find if we have a monument on the same coordenates
 
     /*flux per entendre:
     move s'executa → calcula row/col nous → setPlayer({row,col}).
@@ -66,7 +69,9 @@ useState ara retorna {1,0} → player = {1,0} → 🧍 es pinta una fila més av
                 ))
             )}
         </div>
-        {onMonument && <button onClick={onSelfie}>Make a selfie</button>}
+        {place && ( //no acabo d entenre en vd pq es aixi amb { && }...
+            <button onClick={()=>onSelfie(place)}>Make a selfie in {place.name}</button>
+        )}
         </>
       );
 }
