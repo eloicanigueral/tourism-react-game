@@ -1,4 +1,4 @@
-import {useState, useEffect} from "react";
+import {useState, useEffect, Activity} from "react";
 
 const CASELLA = 48;
 
@@ -18,9 +18,9 @@ const MAP = [
   const BLOCK = [1, 2]; //forbidden to pass trough or stay on a wall or in the water
   
   const PLACES = {
-    10: { name: "Catedral", img: "/img/catedral.jpg", text: "Una de les escalinates més icòniques d'Europa." },
-    11: { name: "Pont Eiffel", img: "/img/pont.jpg", text: "Dissenyat per l'empresa d'Eiffel."},
-    12: { name: "La Lleona", img: "/img/lleona.jpg", text: "Una tradició: cal fer-li un petó al cul." },
+    10: { name: "Catedral", img: "/img/catedral.jpg", text: "Una de les escalinates més icòniques d'Europa.", activity: "pujar 90 exales" },
+    11: { name: "Pont Eiffel", img: "/img/pont.jpg", text: "Dissenyat per l'empresa d'Eiffel.", activity: "yoquese"},
+    12: { name: "La Lleona", img: "/img/lleona.jpg", text: "Una tradició: cal fer-li un petó al cul.", activity: "fer-li un peto al cul" },
   };
 
 function Game({onSelfie}){
@@ -63,10 +63,18 @@ useState ara retorna {1,0} → player = {1,0} → 🧍 es pinta una fila més av
                 return {row,col};
             });
         };
-        window.addEventListener("keydown", move); /*escoltem per a rebre una altre tecla apretada*/
+        window.addEventListener("keydown", move); /*eexecutem move cada tecla apretada*/
         return () => window.removeEventListener("keydown", move); //quan s'acabi el "game" treure el listener (per evitar duplicats en proximes execucions..)
     }, []); /*[] pq s'executi un sol cop, sino s'aniria executant a cada "render" */
     //a [] hi hem d posar el q"quan volem que es torni a executar l'effect", com q no volem mai pues res.. si posesim [player], cada vegada que aqeust canvies, sexecutaria
+
+
+    const goTo = (r, c) => {
+        if (BLOCK.includes(MAP[r][c])) return; // si esta blocked...: no hi nem
+        setPlayer({ row: r, col: c });
+      };
+
+
 
 
     const takeSelfie = () => {
@@ -77,7 +85,7 @@ useState ara retorna {1,0} → player = {1,0} → 🧍 es pinta una fila més av
     };
 
     useEffect(() => { //per fer el selfie amb la lletra E .. mateixa estructura que per moure's amb el teclat...
-        const onKey = (e) => {
+        const onKey = (e) => { //onKey es com el nom de la funcio del effect q fa al apretar e.. alugal canviar el nom pero nose 
             if (e.key.toLowerCase()==="e") takeSelfie();
         };
         window.addEventListener("keydown", onKey);
@@ -120,11 +128,12 @@ useState ara retorna {1,0} → player = {1,0} → 🧍 es pinta una fila més av
     //   </aside>
     // </div>
 
-    <>
+
+    <div className="top">
         <div className="grid">
             {MAP.map((row, r)=>
                 row.map((type, c)=>( //com un for.. per saber fila/columna
-                    <div key={`${r}-${c}`} className={`casella t${type}`}> 
+                    <div key={`${r}-${c}`} className={`casella t${type}`} onClick={()=>goTo(r,c)}> 
                         {/* //pel css.. posem que es class casella, i assobre de tipus X (del color.. =tX)
                         // el key es per saber quin elment estem tractant, per identificar lelement d la llista */}
                         {player.row === r && player.col === c && "🧍"} {/*per inicialitzarf el ninot...*/}
@@ -132,12 +141,14 @@ useState ara retorna {1,0} → player = {1,0} → 🧍 es pinta una fila més av
                 ))
             )}
         </div>
-        {place && ( //no acabo d entenre en vd pq es aixi amb { && }...
-            <button onClick={()=>onSelfie(place)}>Make a selfie in {place.name}</button>
-        )}
+
+        <aside className="info">
         <p>{place ? place.name : "Move to discover Girona"}</p>
+        {place && <button onClick={takeSelfie}>Make a selfie in {place.name}</button>}
+        </aside>
+
         {flash && <div className="flash" />} {/**quan flash sigui true.. posem un div que ocupi tota la pantalla i sigui blanc (css) */}
-        </>
+    </div>
       );
 }
 

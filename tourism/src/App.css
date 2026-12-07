@@ -27,7 +27,7 @@ button:active{
 
 .main{ /*nose si ho fare servir.. pero es per poder posar com per columnes coses al costat...*/
   display:flex;
-  gap:20;
+  gap: 20px;
   align-items: flex-start;
   flex-wrap: wrap;
 }
@@ -70,9 +70,10 @@ button:active{
   to   { opacity: 0; }
 }
 
+.top { display: flex; gap: 20px; align-items: flex-start; }
+.info { flex: 1; }
 /*tot axio chat:*/
-/* .top { display: flex; gap: 20px; align-items: flex-start; }
-
+/*
 .mapa {
   position: relative;
   display: grid;

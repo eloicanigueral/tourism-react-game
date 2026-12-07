@@ -33,16 +33,10 @@ function App() {
         <h1>Visit Girona</h1>
         <p>Take selfies with the Girona emblematic sites</p>
 
-        <section className="main">
-          <p>Move by clicking or keyboard arrows/ASWD</p>
-          <p>Click the place or use WASD/arrows to get into</p>
-
           <Game onSelfie={addPhoto}/>
-
+          <p>Move by clicking or keyboard arrows/ASWD</p>
           <button onClick={removeAll}>Delete all photos</button>
-
           <Gallery photos={photos} onRemove={removePhoto}/>
-        </section>
 
 
        <br/>
