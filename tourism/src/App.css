@@ -11,6 +11,20 @@ h1{
   text-decoration: underline;
 }
 
+button{ /*copio lu q vaig verue en un reel pq sembli que s'apreta de veritat...*/
+  /* font-size: 28px; */
+  padding: 14px 28px;
+  border: none;
+  border-radius: 12px; /*no acabo d entdenre el pq pero li fa com un borde guapo amb sombra.. aa pq no tenia el border none...*/
+  box-shadow: 0 8px 0 darkred; /*la sombra*/
+  background: tomato;
+  color: white;
+}
+button:active{
+  box-shadow: none;
+  transform: translateY(8px);
+}
+
 .main{ /*nose si ho fare servir.. pero es per poder posar com per columnes coses al costat...*/
   display:flex;
   gap:20;
