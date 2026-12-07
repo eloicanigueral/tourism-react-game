@@ -18,7 +18,13 @@ let imgID=0; //outside because we want to mantain its value, inside the function
 
 function App() {
   const [photos, setPhotos]=useState([]);
-  const addPhoto = (place)=>setPhotos(prev => [...prev, {id: imgID++, place}]); //with the image given, add it to the list \\ ...prev copies all what we had on the list and add a new one
+  const addPhoto = (place)=>
+      setPhotos(prev => 
+    //     prev.some(p => p.place.name === place.name) //el some es com un find.. pero amb una condicio
+    //     ? prev
+    //     : [...prev, { id: nextId++, place }]
+    // );
+           [...prev, {id: imgID++, place}]); //with the image given, add it to the list \\ ...prev copies all what we had on the list and add a new one
   const removePhoto = (id)=>setPhotos(prev => prev.filter(p => p.id !== id)); //filter keeps all we specified (all ids different as id...)
   
     return (
@@ -29,10 +35,9 @@ function App() {
         <section className="main">
           <p>Move by clicking or keyboard arrows/ASWD</p>
           <p>Click the place or use WASD/arrows to get into</p>
-          <div id='board'>
-            prova
-            <Game onSelfie={addPhoto}/>
-          </div>
+
+          <Game onSelfie={addPhoto}/>
+
 
 
             <Gallery photos={photos} onRemove={removePhoto}/>

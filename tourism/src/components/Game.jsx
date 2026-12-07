@@ -1,21 +1,32 @@
 import {useState, useEffect} from "react";
 
-// hardcoded map... // 0 herba, 2 aigua, 3 camí, 10 catedral, 11 pont
+const CASELLA = 48;
+
+// 0 free | 1 mur | 2 water/river | 10 cathedral | 11 pont Eiffel | 12 lleona ...
 const MAP = [
-    [0, 10, 10, 0],
-    [0, 10, 10, 2],
-    [0, 3,  11, 11],
+    [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+    [1,0,0,0,0,0,0,0,0,2,2,0,0,0,0,1],
+    [1,0,0,10,0,0,0,0,0,2,2,0,0,0,0,1],
+    [1,0,0,0,0,0,0,0,0,2,2,0,0,0,0,1],
+    [1,0,0,0,0,0,12,0,0,2,2,0,0,0,0,1],
+    [1,0,0,0,0,0,0,0,0,11,11,0,0,0,0,1],
+    [1,0,0,0,0,0,0,0,0,2,2,0,0,0,0,1],
+    [1,0,0,0,0,0,0,0,0,2,2,0,0,0,0,1],
+    [1,0,0,0,0,0,0,0,0,2,2,0,0,0,0,1],
+    [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
   ];
+  const BLOCK = [1, 2]; //forbidden to pass trough or stay on a wall or in the water
   
   const PLACES = {
-    10: { name: "Catedral", img: "./img/catedral.png" },
-    11: { name: "Pont Eiffel", img: "/img/pont.jpg" },
+    10: { name: "Catedral", img: "/img/catedral.jpg", text: "Una de les escalinates més icòniques d'Europa." },
+    11: { name: "Pont Eiffel", img: "/img/pont.jpg", text: "Dissenyat per l'empresa d'Eiffel."},
+    12: { name: "La Lleona", img: "/img/lleona.jpg", text: "Una tradició: cal fer-li un petó al cul." },
   };
 
 function Game({onSelfie}){
-    const [player, setPlayer] = useState({row:0, col:0});  /*delcarem el player.. ii inicialitzem*/
+    const [player, setPlayer] = useState({row:1, col:1});  /*delcarem el player.. ii inicialitzem*/
     /*retorna parella player... iii despres cridem setplayer per colocarlo*/
-
+    const [flash, setFlash] = useState(false); //pel "flash" necessitem un altre state.. pq sino el podriem activar i no desactivar...
     const place = PLACES[MAP[player.row][player.col]]; //find if we have a monument on the same coordenates
 
     /*flux per entendre:
@@ -47,8 +58,8 @@ useState ara retorna {1,0} → player = {1,0} → 🧍 es pinta una fila més av
                 if(fila === undefined) return p; /*si estem fora el mapa o a l'aigua (2).. no ens movem... no entenc el pq de ?*/
                 
                 const casella = fila[col];
-                if(casella === undefined || casella=== 2) return p; /*si estem fora el mapa o a l'aigua (2).. no ens movem... no entenc el pq de ?*/
-                
+                if(casella === undefined || BLOCK.includes(casella)) return p; /*si estem fora el mapa o a l'aigua (2).. no ens movem... no entenc el pq de ?*/
+                                                    //includes es com un .find() dels map
                 return {row,col};
             });
         };
@@ -57,7 +68,58 @@ useState ara retorna {1,0} → player = {1,0} → 🧍 es pinta una fila més av
     }, []); /*[] pq s'executi un sol cop, sino s'aniria executant a cada "render" */
     //a [] hi hem d posar el q"quan volem que es torni a executar l'effect", com q no volem mai pues res.. si posesim [player], cada vegada que aqeust canvies, sexecutaria
 
-    return (<>
+
+    const takeSelfie = () => {
+        if (!place) return; //dk why
+        onSelfie(place);
+        setFlash(true)
+        setTimeout(()=>setFlash(false),300);
+    };
+
+    useEffect(() => { //per fer el selfie amb la lletra E .. mateixa estructura que per moure's amb el teclat...
+        const onKey = (e) => {
+            if (e.key.toLowerCase()==="e") takeSelfie();
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, [place, onSelfie]); //aqui si q volem que canvii segons a on estigui el jugador...i ens agafi el place actual
+
+
+    return (
+    //     <div className="top">
+    //   <div
+    //     className="mapa"
+    //     style={{ backgroundImage: "url(/img/mapa.png)" }}
+    //   >
+    //     {MAP.map((fila, r) =>
+    //       fila.map((tipus, c) => (
+    //         <div key={`${r}-${c}`} className={`casella t${tipus}`} />
+    //       ))
+    //     )}
+    //     <div
+    //       className="player"
+    //       style={{ left: player.col * CASELLA, top: player.row * CASELLA }}
+    //     >
+    //       🧍
+    //     </div>
+    //     {flash && <div className="flash" />}
+    //   </div>
+
+    //   <aside className="info">
+    //     {place ? (
+    //       <>
+    //         <h2>{place.name}</h2>
+    //         <p>{place.text}</p>
+    //         <p><strong>Activitat:</strong> {place.activity}</p>
+    //         <button onClick={takeSelfie}>📸 Selfie (E)</button>
+    //       </>
+    //     ) : (
+    //       <p>Mou-te amb WASD o les fletxes per descobrir Girona.</p>
+    //     )}
+    //   </aside>
+    // </div>
+
+    <>
         <div className="grid">
             {MAP.map((row, r)=>
                 row.map((type, c)=>( //com un for.. per saber fila/columna
@@ -72,6 +134,7 @@ useState ara retorna {1,0} → player = {1,0} → 🧍 es pinta una fila més av
         {place && ( //no acabo d entenre en vd pq es aixi amb { && }...
             <button onClick={()=>onSelfie(place)}>Make a selfie in {place.name}</button>
         )}
+        <p>{place ? place.name : "Move to discover Girona"}</p>
         </>
       );
 }
