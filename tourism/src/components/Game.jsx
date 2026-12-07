@@ -8,8 +8,8 @@ const MAP = [
   ];
   
   const PLACES = {
-    10: { name: "Catedral" },
-    11: { name: "Pont Eiffel" },
+    10: { name: "Catedral", img: "./img/catedral.png" },
+    11: { name: "Pont Eiffel", img: "/img/pont.jpg" },
   };
 
 function Game({onSelfie}){

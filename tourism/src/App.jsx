@@ -3,6 +3,7 @@ import {useState} from 'react';
 //Ref: it stores a ref (dont understant so good...) -> elements we want to access directly
 //Effect: to execute things when something happens -> sync an action with a component
 import Game from "./components/Game"
+import Gallery from "./components/Gallery";
 import './App.css'
 
 // Vull començar el projecte Cozy Tourism des de zero.
@@ -13,10 +14,11 @@ import './App.css'
 
 
 
+let imgID=0; //outside because we want to mantain its value, inside the function it would pick the value of 1 every time
 
 function App() {
   const [photos, setPhotos]=useState([]);
-  const addPhoto = (place)=>setPhotos(prev => [...prev, {id: Date.now(), place}]); //with the image given, add it to the list \\ ...prev copies all what we had on the list and add a new one
+  const addPhoto = (place)=>setPhotos(prev => [...prev, {id: imgID++, place}]); //with the image given, add it to the list \\ ...prev copies all what we had on the list and add a new one
   const removePhoto = (id)=>setPhotos(prev => prev.filter(p => p.id !== id)); //filter keeps all we specified (all ids different as id...)
   
     return (
@@ -33,17 +35,7 @@ function App() {
           </div>
 
 
-            <section className='camera'>
-              <h3>Camera roll</h3>
-              {photos.map(p => (
-                <div key={p.id}>
-                  Selfie {p.place.name} <span/> 
-                  <button onClick={() => removePhoto(p.id)}>Delete</button>
-                </div>
-              ))}
-              {/* <Camera/> bueno.,.. seria carrete...*/}
-              {/* aqui pues un component amb els diferents selfies i que al tocarlos pues sobri */}
-            </section>
+            <Gallery photos={photos} onRemove={removePhoto}/>
         </section>
 
 
