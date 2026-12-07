@@ -53,9 +53,22 @@ button:active{
   font-size: 40px; /*clar pel ninot q tinc ara.. canviar*/
 }
 .t0 { background: green; }
-.t10, .t11 { background: gold; }   /* monument *
+.t1 { background: brown; }
+.t10, .t11, .t12 { background: gold; }   /* monument */
 .t2 { background: blue; }
 .t3 { background: brown; }
+
+.flash { /*per fer el "flash"*/
+  position: fixed;
+  inset: 0; /*fixed i inset per ocupar tooota la pagina/finestra*/
+  background: white; /*fons blanc...*/
+  animation: flash 0.3s forwards; /*animacio pq no es mantingui.. pq faci com degraadt, vol dir.. crida la animacio flash, que dura 0.3s ii es queda a l'ultim valor (forward)*/
+}
+
+@keyframes flash { /*quan l'element apareix.. es fa aixo:*/
+  from { opacity: 0.9; }
+  to   { opacity: 0; }
+}
 
 /*tot axio chat:*/
 /* .top { display: flex; gap: 20px; align-items: flex-start; }

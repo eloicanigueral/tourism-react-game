@@ -83,6 +83,7 @@ useState ara retorna {1,0} → player = {1,0} → 🧍 es pinta una fila més av
         window.addEventListener("keydown", onKey);
         return () => window.removeEventListener("keydown", onKey);
     }, [place, onSelfie]); //aqui si q volem que canvii segons a on estigui el jugador...i ens agafi el place actual
+    //cada vegada que game s'exectua.. es un place nou.. i per tant volem que aixo canvii tambe per posar el selfie a on toca..
 
 
     return (
@@ -135,6 +136,7 @@ useState ara retorna {1,0} → player = {1,0} → 🧍 es pinta una fila més av
             <button onClick={()=>onSelfie(place)}>Make a selfie in {place.name}</button>
         )}
         <p>{place ? place.name : "Move to discover Girona"}</p>
+        {flash && <div className="flash" />} {/**quan flash sigui true.. posem un div que ocupi tota la pantalla i sigui blanc (css) */}
         </>
       );
 }

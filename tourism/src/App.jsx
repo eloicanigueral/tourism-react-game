@@ -17,7 +17,7 @@ import './App.css'
 let imgID=0; //outside because we want to mantain its value, inside the function it would pick the value of 1 every time
 
 function App() {
-  const [photos, setPhotos]=useState([]);
+  const [photos, setPhotos]=useState([]); //photos es la variable.. i taraves de setPhotos editem la variable iiii s'avisa a React pq repinit (nose del tot si es aixi pero diria q si)
   const addPhoto = (place)=>
       setPhotos(prev => 
     //     prev.some(p => p.place.name === place.name) //el some es com un find.. pero amb una condicio
@@ -26,7 +26,8 @@ function App() {
     // );
            [...prev, {id: imgID++, place}]); //with the image given, add it to the list \\ ...prev copies all what we had on the list and add a new one
   const removePhoto = (id)=>setPhotos(prev => prev.filter(p => p.id !== id)); //filter keeps all we specified (all ids different as id...)
-  
+  const removeAll = () => setPhotos([]);
+
     return (
       <div>
         <h1>Visit Girona</h1>
@@ -38,9 +39,9 @@ function App() {
 
           <Game onSelfie={addPhoto}/>
 
+          <button onClick={removeAll}>Delete all photos</button>
 
-
-            <Gallery photos={photos} onRemove={removePhoto}/>
+          <Gallery photos={photos} onRemove={removePhoto}/>
         </section>
 
 
