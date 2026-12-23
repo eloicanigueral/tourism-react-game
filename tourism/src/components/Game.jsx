@@ -72,7 +72,7 @@ useState ara retorna {1,0} → player = {1,0} → 🧍 es pinta una fila més av
     const goTo = (r, c) => {
         if (BLOCK.includes(MAP[r][c])) return; // si esta blocked...: no hi nem
         setPlayer({ row: r, col: c });
-      };
+    };
 
 
 

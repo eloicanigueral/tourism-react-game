@@ -39,7 +39,7 @@ button:active{
   background-color: red;
 }
 
-/*descomentar:::*/
+
 .grid { 
   display: grid; 
   grid-template-columns: repeat(var(--col), 60px); /*aixo canviar a constants.. NxN (4) iii mida blocs*/ 
@@ -52,6 +52,8 @@ button:active{
   justify-content: center;
   font-size: 40px; /*clar pel ninot q tinc ara.. canviar*/
 }
+
+/*colors a la casella.. encara he de posar be i tal... i aliugal en algu posar foto*/
 .t0 { background: green; }
 .t1 { background: brown; }
 .t10, .t11, .t12 { background: gold; }   /* monument */
@@ -70,8 +72,49 @@ button:active{
   to   { opacity: 0; }
 }
 
-.top { display: flex; gap: 20px; align-items: flex-start; }
-.info { flex: 1; }
+/*revisar que fa tot.. entendre i posar tot be:*/
+
+.top { 
+  display: flex; 
+  gap: 20px; 
+  align-items: flex-start; 
+}
+
+.info { 
+  flex: 1; 
+}
+
+.rolls { 
+  display: flex; 
+  gap: 20px; 
+  flex-wrap: wrap; /*wrap pq si no hi caben pues es posin a una fila ensota...*/
+}
+
+.photo {
+  background: white;
+  color: #222;
+  padding: 10px 10px 16px;
+  width: 180px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  transform: rotate(-2deg);
+}
+
+.photo:nth-child(even) { /*per tenir com aixi mig tort, un cap a un costat i laltre cap a l'altre*/
+  transform: rotate(3deg); 
+}
+.photo:hover{ /*nose si sha d fer aixi peroo es lunica forma q he trovat... nose com posarho com a dins de les de dalt.. amb @ O ALGO?*/
+  transform: rotate(2deg);
+}
+.photo:nth-child(even):hover {
+  transform: rotate(-3deg); 
+}
+
+
+.photo img { 
+  width: 100%; /*la foto s'adapta a la mida de el .photo...*/
+  display: block; 
+}
+
 /*tot axio chat:*/
 /*
 .mapa {
