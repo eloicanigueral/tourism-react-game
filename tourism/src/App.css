@@ -128,9 +128,18 @@ button:active{
 .photo img { 
   margin-top: 10px;
   width: 100%; /*la foto s'adapta a la mida de el .photo...*/
-  display: block; 
+  aspect-ratio: 1/1; /*pq mantinguin totes les fotos la mateixa mida... i quadrada*/
+  object-fit: cover; /*pq no es deformin al retallarles/adaptarles, que sensenyi lu que hi quep*/
+  display: block; /*pq es guardi el seu espai i no ocupi de mes ni de menys*/
 }
 
+
+video{
+  margin-top: 30px;
+  height: 500px;
+  width: 300px;
+  background-color: red;
+}
 /*tot axio chat:*/
 /*
 .mapa {
