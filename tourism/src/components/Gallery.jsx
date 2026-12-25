@@ -6,10 +6,11 @@ function Gallery({photos, onRemove}) { //unpack props
             <div className="rolls">
     {photos.map(p => (
       <div key={p.id} className="photo">
+        <button className="X" onClick={() => onRemove(p.id)}>X</button>
         <img src={p.place.img} alt={p.place.name} />
         <strong>{p.place.name}</strong>
         <p>{p.place.activity}</p>
-        <button onClick={() => onRemove(p.id)}>Esborrar</button>
+        <button onClick={() => onRemove(p.id)}>Delete</button>
       </div>
     ))}
   </div>

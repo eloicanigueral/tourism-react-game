@@ -25,6 +25,20 @@ button:active{
   transform: translateY(8px);
 }
 
+.X{
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  background-color: transparent;
+  color: #000;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.X:active{
+  transform: none;
+}
+
 .main{ /*nose si ho fare servir.. pero es per poder posar com per columnes coses al costat...*/
   display:flex;
   gap: 20px;
@@ -42,7 +56,7 @@ button:active{
 
 .grid { 
   display: grid; 
-  grid-template-columns: repeat(var(--col), 60px); /*aixo canviar a constants.. NxN (4) iii mida blocs*/ 
+  grid-template-columns: repeat(var(--col), 50px); /*aixo canviar a constants.. NxN (4) iii mida blocs*/ 
 }
 .casella {   
   width: 60px;
@@ -56,7 +70,7 @@ button:active{
 /*colors a la casella.. encara he de posar be i tal... i aliugal en algu posar foto*/
 .t0 { background: green; }
 .t1 { background: brown; }
-.t10, .t11, .t12 { background: gold; }   /* monument */
+.t10, .t11, .t12 , .t13 { background: gold; }   /* monument */
 .t2 { background: blue; }
 .t3 { background: brown; }
 
@@ -84,13 +98,14 @@ button:active{
   flex: 1; 
 }
 
-.rolls { 
+.rolls { /*cada "paper"*/
   display: flex; 
   gap: 20px; 
   flex-wrap: wrap; /*wrap pq si no hi caben pues es posin a una fila ensota...*/
 }
 
 .photo {
+  position: relative;
   background: white;
   color: #222;
   padding: 10px 10px 16px;
@@ -111,6 +126,7 @@ button:active{
 
 
 .photo img { 
+  margin-top: 10px;
   width: 100%; /*la foto s'adapta a la mida de el .photo...*/
   display: block; 
 }

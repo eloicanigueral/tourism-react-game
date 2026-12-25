@@ -1,8 +1,9 @@
-import {useState, useEffect, Activity} from "react";
+import {useState, useEffect} from "react";
 
-const CASELLA = 48;
 
-// 0 free | 1 mur | 2 water/river | 10 cathedral | 11 pont Eiffel | 12 lleona ...
+//pel mapa primer he creat una graella XxX (nose les mides) amb tot de herba.. (0)... llavors he posat la muralla al voltant, el riu i les coses emblemantiques
+//iii un cop fet.. al gimp (crec qm illor a photopea... l'he recreat amb pixels i les mides corresponents
+// 0 free | 1 mur | 2 water/river | 10 cathedral | 11 pont Eiffel | 12 lleona ... | 13 la devesa
 const MAP = [
     [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
     [1,0,0,0,0,0,0,0,0,2,2,0,0,0,0,1],
@@ -11,16 +12,38 @@ const MAP = [
     [1,0,0,0,0,0,12,0,0,2,2,0,0,0,0,1],
     [1,0,0,0,0,0,0,0,0,11,11,0,0,0,0,1],
     [1,0,0,0,0,0,0,0,0,2,2,0,0,0,0,1],
-    [1,0,0,0,0,0,0,0,0,2,2,0,0,0,0,1],
+    [1,0,0,0,0,0,0,0,0,2,2,0,0,13,0,1],
     [1,0,0,0,0,0,0,0,0,2,2,0,0,0,0,1],
     [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
   ];
   const BLOCK = [1, 2]; //forbidden to pass trough or stay on a wall or in the water
+
+  /* another option of map: 
+  
+  
+// 0 herba | 1 muralla | 2 aigua | 4 cases | 10 catedral | 11 pont | 12 lleona
+const MAP = [
+  [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+  [1,0,0,4,0,0,0,4,2,2,4,0,0,0,0,1],
+  [1,0,0,10,0,0,0,4,2,2,4,0,4,0,0,1],
+  [1,0,4,0,0,0,0,0,4,2,2,4,0,0,4,1],
+  [1,0,0,0,0,0,12,0,4,2,2,4,0,4,0,1],
+  [1,0,0,0,0,0,0,0,0,11,11,0,0,0,0,1],
+  [1,0,4,0,0,0,0,0,4,2,2,4,0,0,4,1],
+  [1,0,0,4,0,0,0,0,0,4,2,2,4,0,0,1],
+  [1,0,0,0,0,4,0,0,0,4,2,2,4,0,4,1],
+  [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+];
+const BLOCK = [1, 2, 4];   // afegeix el 4: no pots entrar a les cases
+
+
+  */
   
   const PLACES = {
-    10: { name: "Catedral", img: "/img/catedral.jpg", text: "Una de les escalinates més icòniques d'Europa.", activity: "pujar 90 exales" },
+    10: { name: "Catedral", img: "/img/catedral.png", text: "Una de les escalinates més icòniques d'Europa.", activity: "pujar 90 exales" },
     11: { name: "Pont Eiffel", img: "/img/pont.jpg", text: "Dissenyat per l'empresa d'Eiffel.", activity: "yoquese"},
     12: { name: "La Lleona", img: "/img/lleona.jpg", text: "Una tradició: cal fer-li un petó al cul.", activity: "fer-li un peto al cul" },
+    13: { name: "Parc de la Devesa", img: "/img/devesa.jpg", text: "blablalba.", activity: "pasejar..." },
   };
 
 function Game({onSelfie}){
@@ -144,7 +167,7 @@ useState ara retorna {1,0} → player = {1,0} → 🧍 es pinta una fila més av
 
         <aside className="info">
         <p>{place ? place.name : "Move to discover Girona"}</p>
-        {place && <button onClick={takeSelfie}>Make a selfie in {place.name}</button>}
+        {place && <button onClick={takeSelfie}>Take a selfie in {place.name}</button>}
         </aside>
 
         {flash && <div className="flash" />} {/**quan flash sigui true.. posem un div que ocupi tota la pantalla i sigui blanc (css) */}
