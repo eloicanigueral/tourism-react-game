@@ -1,9 +1,9 @@
 import {useState, useEffect} from "react";
 
 
-//pel mapa primer he creat una graella XxX (nose les mides) amb tot de herba.. (0)... llavors he posat la muralla al voltant, el riu i les coses emblemantiques
-//iii un cop fet.. al gimp (crec qm illor a photopea... l'he recreat amb pixels i les mides corresponents
-// 0 free | 1 mur | 2 water/river | 10 cathedral | 11 pont Eiffel | 12 lleona ... | 13 la devesa | 14 river houses
+//pel mapa primer he creat una graella 16x10 amb tot de herba.. (0)... llavors he posat la muralla al voltant, el riu i els espais emblematics
+//finalment, un cop tot funcionava, al gimp he recreat el mapa amb pixels i he col·locat imatges reals de diversos punts
+// 0 free | 1 mur | 2 riu | 10 catedral | 11 pont Eiffel | 12 lleona | 13 la devesa | 14 cases del riu
 const MAP = [
     [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
     [1,0,0,0,14,2,2,2,14,0,0,0,0,0,0,1],
@@ -22,87 +22,71 @@ const MAP = [
     10: { name: "Catedral", img: "/img/catedral.jpg", video: "/video/catedral.mp4", text: "The iconic cathedral of the city.", activity: "Climb 100 stairs!" },
     11: { name: "Pont Eiffel", img: "/img/pont.jpg", video: "/video/pont.mp4", text: "Designed by the same as the Eiffel Tower", activity: "Cross the red bridge!"},
     12: { name: "Cul de la Lleona", img: "/img/lleona.jpg", video: "/video/lleona.mp4", text: "The emblematic sculture of the city.", activity: "Kiss her ass!" },
-    13: { name: "Parc de la Devesa", img: "/img/devesa.jpg", video: "/video/devesa.mp4", text: "The big park of the city.", activity: "Stroll through the gardens!" },
+    13: { name: "Parc de la Devesa", img: "/img/devesa.jpg", video: "/video/devesa.mp4", text: "The big park of the city full of 'plataners'.", activity: "Stroll through the gardens!" },
     14: { name: "River Houses", img: "/img/cases.jpg", video: "/video/cases.mp4", text: "The iconic houses touching the river.", activity: "Take a selfie with the colorfull houses!" },
   };
 
+
+
 function Game({onSelfie}){
-    const [player, setPlayer] = useState({row:1, col:1});  /*delcarem el player.. ii inicialitzem*/
-    /*retorna parella player... iii despres cridem setplayer per colocarlo*/
-    const [flash, setFlash] = useState(false); //pel "flash" necessitem un altre state.. pq sino el podriem activar i no desactivar...
+
+    const [player, setPlayer] = useState({row:1, col:1});  /*declare and initializate player*/
+    //segur d aixo d abaix?.. no es pot posar temporitzador al css ooo desde el js? -----------------------------------------------------
+    const [flash, setFlash] = useState(false); //for the "flash" we need another state, without it we could activate it but not disable
     const place = PLACES[MAP[player.row][player.col]]; //find if we have a monument on the same coordenates
 
-    /*flux per entendre:
-    move s'executa → calcula row/col nous → setPlayer({row,col}).
-    setPlayer no pinta res: només guarda el valor nou i avisa React.
-    React torna a executar Game() de dalt a baix. Ara useState retorna el player nou.
-    El return es torna a executar amb el player nou.
-
-    Cronologia:
-
-Game() s'executa → useState crea el calaix amb {0,0} → player = {0,0} → pinta 🧍 a (0,0).
-Prems W → move → setPlayer(p => ...) → React agafa el calaix ({0,0}) i el passa com a p.
-La funció retorna {row:-1,col:0} → fora del mapa → return p → res canvia.
-Prems S → p = {0,0} → retorna {1,0} → React guarda {1,0} al calaix i torna a executar Game().
-useState ara retorna {1,0} → player = {1,0} → 🧍 es pinta una fila més avall.
-
-*/
+    //he d acabar de veure com funciona el useeffect... ------------------------------------------------------------------------------------
     useEffect(()=>{
-        const move = (e) => { /*e de event...*/
-            const k = e.key.toLowerCase(); /**per saber quina tecla s'ha apretat.. la passem a minuscules */
-            setPlayer(p=>{ /*d on obte la p aquesat...?? qui li passa??*/
-                let {row,col} = p; /*row i col a on esta el ninot*/
+        const move = (e) => { /*e of event...*/
+            const k = e.key.toLowerCase(); /**to know which key has been pressed -> we transform it to lower*/
+            setPlayer(p=>{ /*to run a function.... p is the player*/
+                let {row,col} = p; /*row & col where the player is*/
                 if(k==='w' || k==="arrowup") row--;
                 if(k==='s' || k==="arrowdown") row++;
                 if(k==='a' || k==="arrowleft") col--;
                 if(k==='d' || k==="arrowright") col++;
                 
                 const fila = MAP[row];
-                if(fila === undefined) return p; /*si estem fora el mapa o a l'aigua (2).. no ens movem... no entenc el pq de ?*/
+                if(fila === undefined) return p; /*if we pretend to go outside the map, we don't move and return the actual position*/
                 
                 const casella = fila[col];
-                if(casella === undefined || BLOCK.includes(casella)) return p; /*si estem fora el mapa o a l'aigua (2).. no ens movem... no entenc el pq de ?*/
-                                                    //includes es com un .find() dels map
+                if(casella === undefined || BLOCK.includes(casella)) return p; //"includes" is like a .find()
+                                                    
                 return {row,col};
             });
         };
-        window.addEventListener("keydown", move); /*eexecutem move cada tecla apretada*/
-        return () => window.removeEventListener("keydown", move); //quan s'acabi el "game" treure el listener (per evitar duplicats en proximes execucions..)
-    }, []); /*[] pq s'executi un sol cop, sino s'aniria executant a cada "render" */
-    //a [] hi hem d posar el q"quan volem que es torni a executar l'effect", com q no volem mai pues res.. si posesim [player], cada vegada que aqeust canvies, sexecutaria
+
+        window.addEventListener("keydown", move); /*for each key pressed, we execute "move"*/
+        
+        return () => window.removeEventListener("keydown", move); //when the game finishes, we remove the listener
+    }, []); /*[] to execute only once (on the first render)*/
+    //inside [] we should/have to put when we want the effect to execute again. if we put [player], every time it changes, the effect would execute
 
 
-    const goTo = (r, c) => {
-        if (BLOCK.includes(MAP[r][c])) return; // si esta blocked...: no hi nem
+    const goTo = (r, c) => { //if the user cliks one cell, we check if we can go there:
+        if (BLOCK.includes(MAP[r][c])) return; // if it is in "BLOCK", we don't move
         setPlayer({ row: r, col: c });
     };
 
 
-
-
-    const takeSelfie = () => {
-        if (!place) return; //dk why
-        onSelfie(place);
-        setFlash(true)
-        setTimeout(()=>setFlash(false),300);
+    const takeSelfie = () => { 
+        //if(!place) return; //only has to work if we are on a monument
+        onSelfie(place); //indicate the place we want the selfie at
+        setFlash(true);  //activate the flash (all the screen white)
+        setTimeout(()=>setFlash(false),300); //after 300ms we desactivate the flash
     };
 
-    useEffect(() => { //per fer el selfie amb la lletra E .. mateixa estructura que per moure's amb el teclat...
-        const onKey = (e) => { //onKey es com el nom de la funcio del effect q fa al apretar e.. alugal canviar el nom pero nose 
-            if (e.key.toLowerCase()==="e") takeSelfie();
+    useEffect(() => { //for also taking a selfie with E key, same structure as to move with the keyboard
+        const selfie = (e) => {
+            if (place && e.key.toLowerCase()==="e") takeSelfie();
         };
-        window.addEventListener("keydown", onKey);
-        return () => window.removeEventListener("keydown", onKey);
-    }, [place, onSelfie]); //aqui si q volem que canvii segons a on estigui el jugador...i ens agafi el place actual
-    //cada vegada que game s'exectua.. es un place nou.. i per tant volem que aixo canvii tambe per posar el selfie a on toca..
+        window.addEventListener("keydown", selfie);
+        return () => window.removeEventListener("keydown", selfie);
+    }, [place, onSelfie]); //in this case, we want to know exactly where the player is, so we execute again this effect to get the actual place
+    //every time the "game" executes, we are on a new place, so we want to be updated
 
 
     return (
-    //     <div className="top">
-    //   <div
-    //     className="mapa"
-    //     style={{ backgroundImage: "url(/img/mapa.png)" }}
-    //   >
     //     {MAP.map((fila, r) =>
     //       fila.map((tipus, c) => (
     //         <div key={`${r}-${c}`} className={`casella t${tipus}`} />
@@ -132,11 +116,12 @@ useState ara retorna {1,0} → player = {1,0} → 🧍 es pinta una fila més av
     // </div>
 
 
-    <div className="top">
-        <div className="grid">
-            {MAP.map((row, r)=>
-                row.map((type, c)=>( //com un for.. per saber fila/columna
-                    <div key={`${r}-${c}`} className={`casella t${type}`} onClick={()=>goTo(r,c)}> 
+    <div className="game">
+        <div className="map">
+            {/** emmmmmmmmmmmmmmmmmmmmmm en vd cal aquest for aqui o era nomes pel css oo klk????......................................---------------- */}
+            {MAP.map((row, r)=> //is like a for.. this would be the "i"
+                row.map((type, c)=>( //and this the "j"
+                    <div key={`${r}-${c}`} className={`casella t${type}`} onClick={()=>goTo(r,c)}>  {/**vale si potser si q cal calr pel "togo" peroo la key no.. o el class no */}
                         {/* //pel css.. posem que es class casella, i assobre de tipus X (del color.. =tX)
                         // el key es per saber quin elment estem tractant, per identificar lelement d la llista */}
                         {player.row === r && player.col === c && "🧍"} {/*per inicialitzarf el ninot...*/}
@@ -147,9 +132,9 @@ useState ara retorna {1,0} → player = {1,0} → 🧍 es pinta una fila més av
 
         <aside className="info">
         <p>{place ? place.name : "Move to discover Girona"}</p>
-        {place && (  <> {/** aixi nomes s'ensenya quan estem en un place */}
+        {place && (  <>    {/** aixi nomes s'ensenya quan estem en un place */}
             <button onClick={takeSelfie}>Take a selfie in {place.name}</button>
-            <video  src={place.video} autoplay muted loop controls/> {/**nose si he de posar key={place.video} */}
+            <video  src={place.video} autoplay muted loop controls/> {/**nose si he de posar key={place.video}, i el control ĺhauria d treure.. preoo esq no fa autoplay... */}
         </>)}
         </aside>
 

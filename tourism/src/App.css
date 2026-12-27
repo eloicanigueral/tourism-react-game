@@ -54,7 +54,7 @@ button:active{
 }
 
 
-.grid { 
+.map { 
   display: grid; 
   grid-template-columns: repeat(var(--col), 60px); /*aixo canviar a constants.. NxN (4) iii mida blocs*/
   background-image: url(/img/mapa.jpg);
@@ -90,7 +90,7 @@ button:active{
 
 /*revisar que fa tot.. entendre i posar tot be:*/
 
-.top { 
+.game {  /*nose que es ni que fa...cal en vd?? es lu que agafa tot el game*/
   display: flex; 
   gap: 20px; 
   align-items: flex-start; 
