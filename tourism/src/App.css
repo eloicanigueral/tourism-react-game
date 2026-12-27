@@ -56,7 +56,9 @@ button:active{
 
 .grid { 
   display: grid; 
-  grid-template-columns: repeat(var(--col), 50px); /*aixo canviar a constants.. NxN (4) iii mida blocs*/ 
+  grid-template-columns: repeat(var(--col), 60px); /*aixo canviar a constants.. NxN (4) iii mida blocs*/
+  background-image: url(/img/mapa.jpg);
+  background-size: 100% 100%; 
 }
 .casella {   
   width: 60px;
@@ -67,12 +69,12 @@ button:active{
   font-size: 40px; /*clar pel ninot q tinc ara.. canviar*/
 }
 
-/*colors a la casella.. encara he de posar be i tal... i aliugal en algu posar foto*/
+/*colors a la casella.. encara he de posar be i tal... i aliugal en algu posar foto
 .t0 { background: green; }
 .t1 { background: brown; }
-.t10, .t11, .t12 , .t13, .t14 { background: gold; }   /* monument */
+.t10, .t11, .t12 , .t13, .t14 { background: gold; }   /* monument 
 .t2 { background: blue; }
-.t3 { background: brown; }
+.t3 { background: brown; } */
 
 .flash { /*per fer el "flash"*/
   position: fixed;
