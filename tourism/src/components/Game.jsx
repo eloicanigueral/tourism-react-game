@@ -6,14 +6,14 @@ import {useState, useEffect} from "react";
 // 0 free | 1 mur | 2 water/river | 10 cathedral | 11 pont Eiffel | 12 lleona ... | 13 la devesa
 const MAP = [
     [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-    [1,0,0,0,0,0,0,0,0,2,2,0,0,0,0,1],
-    [1,0,0,10,0,0,0,0,0,2,2,0,0,0,0,1],
-    [1,0,0,0,0,0,0,0,0,2,2,0,0,0,0,1],
-    [1,0,0,0,0,0,12,0,0,2,2,0,0,0,0,1],
-    [1,0,0,0,0,0,0,0,0,11,11,0,0,0,0,1],
-    [1,0,0,0,0,0,0,0,0,2,2,0,0,0,0,1],
-    [1,0,0,0,0,0,0,0,0,2,2,0,0,13,0,1],
-    [1,0,0,0,0,0,0,0,0,2,2,0,0,0,0,1],
+    [1,0,0,0,0,2,2,2,0,0,0,0,0,0,0,1],
+    [1,0,0,0,0,0,2,2,2,0,0,0,12,0,0,1],
+    [1,0,0,0,0,0,0,2,2,2,0,0,0,0,0,1],
+    [1,0,0,0,0,0,0,11,11,11,0,0,0,0,0,1],
+    [1,0,0,0,0,0,0,2,2,2,0,0,0,0,0,1],
+    [1,0,0,13,0,0,2,2,2,0,0,0,0,0,0,1],
+    [1,0,0,0,0,0,0,2,2,2,0,0,0,10,0,1],
+    [1,0,0,0,0,0,0,0,2,2,2,0,0,0,0,1],
     [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
   ];
   const BLOCK = [1, 2]; //forbidden to pass trough or stay on a wall or in the water
@@ -40,10 +40,10 @@ const BLOCK = [1, 2, 4];   // afegeix el 4: no pots entrar a les cases
   */
   
   const PLACES = {
-    10: { name: "Catedral", img: "/img/catedral.jpg", video: "/video/catedral.mp4", text: "Una de les escalinates més icòniques d'Europa.", activity: "pujar 90 exales" },
-    11: { name: "Pont Eiffel", img: "/img/pont.jpg", video: "/video/catedral.mp4", text: "Dissenyat per l'empresa d'Eiffel.", activity: "yoquese"},
-    12: { name: "La Lleona", img: "/img/lleona.jpg", video: "/video/catedral.mp4", text: "Una tradició: cal fer-li un petó al cul.", activity: "fer-li un peto al cul" },
-    13: { name: "Parc de la Devesa", img: "/img/devesa.jpg", video: "/video/catedral.mp4", text: "blablalba.", activity: "pasejar..." },
+    10: { name: "Catedral", img: "/img/catedral.jpg", video: "/video/catedral.mp4", text: "The iconic cathedral of the city.", activity: "Climb 100 stairs!" },
+    11: { name: "Pont Eiffel", img: "/img/pont.jpg", video: "/video/pont.mp4", text: "Designed by the same as the Eiffel Tower", activity: "Cross the red bridge!"},
+    12: { name: "Cul de la Lleona", img: "/img/lleona.jpg", video: "/video/lleona.mp4", text: "The emblematic sculture of the city.", activity: "Kiss her ass!" },
+    13: { name: "Parc de la Devesa", img: "/img/devesa.jpg", video: "/video/devesa.mp4", text: "The big park of the city.", activity: "Stroll through the gardens!" },
   };
 
 function Game({onSelfie}){
@@ -169,7 +169,7 @@ useState ara retorna {1,0} → player = {1,0} → 🧍 es pinta una fila més av
         <p>{place ? place.name : "Move to discover Girona"}</p>
         {place && (  <> {/** aixi nomes s'ensenya quan estem en un place */}
             <button onClick={takeSelfie}>Take a selfie in {place.name}</button>
-            <video  src={place.video} autoplay muted loop/> {/**nose si he de posar key={place.video} */}
+            <video  src={place.video} autoplay muted loop controls/> {/**nose si he de posar key={place.video} */}
         </>)}
         </aside>
 
