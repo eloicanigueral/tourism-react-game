@@ -3,47 +3,27 @@ import {useState, useEffect} from "react";
 
 //pel mapa primer he creat una graella XxX (nose les mides) amb tot de herba.. (0)... llavors he posat la muralla al voltant, el riu i les coses emblemantiques
 //iii un cop fet.. al gimp (crec qm illor a photopea... l'he recreat amb pixels i les mides corresponents
-// 0 free | 1 mur | 2 water/river | 10 cathedral | 11 pont Eiffel | 12 lleona ... | 13 la devesa
+// 0 free | 1 mur | 2 water/river | 10 cathedral | 11 pont Eiffel | 12 lleona ... | 13 la devesa | 14 river houses
 const MAP = [
     [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-    [1,0,0,0,0,2,2,2,0,0,0,0,0,0,0,1],
-    [1,0,0,0,0,0,2,2,2,0,0,0,12,0,0,1],
-    [1,0,0,0,0,0,0,2,2,2,0,0,0,0,0,1],
+    [1,0,0,0,14,2,2,2,14,0,0,0,0,0,0,1],
+    [1,0,0,0,0,14,2,2,2,14,0,0,12,0,0,1],
+    [1,0,0,0,0,0,14,2,2,2,14,0,12,0,0,1],
     [1,0,0,0,0,0,0,11,11,11,0,0,0,0,0,1],
-    [1,0,0,0,0,0,0,2,2,2,0,0,0,0,0,1],
-    [1,0,0,13,0,0,2,2,2,0,0,0,0,0,0,1],
-    [1,0,0,0,0,0,0,2,2,2,0,0,0,10,0,1],
-    [1,0,0,0,0,0,0,0,2,2,2,0,0,0,0,1],
+    [1,13,13,13,13,0,0,2,2,2,0,0,0,0,0,1],
+    [1,13,13,13,13,0,2,2,2,0,0,0,10,10,0,1],
+    [1,13,13,13,13,0,0,2,2,2,0,0,10,10,0,1],
+    [1,13,13,13,13,0,0,0,2,2,2,0,0,0,0,1],
     [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
   ];
   const BLOCK = [1, 2]; //forbidden to pass trough or stay on a wall or in the water
-
-  /* another option of map: 
-  
-  
-// 0 herba | 1 muralla | 2 aigua | 4 cases | 10 catedral | 11 pont | 12 lleona
-const MAP = [
-  [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-  [1,0,0,4,0,0,0,4,2,2,4,0,0,0,0,1],
-  [1,0,0,10,0,0,0,4,2,2,4,0,4,0,0,1],
-  [1,0,4,0,0,0,0,0,4,2,2,4,0,0,4,1],
-  [1,0,0,0,0,0,12,0,4,2,2,4,0,4,0,1],
-  [1,0,0,0,0,0,0,0,0,11,11,0,0,0,0,1],
-  [1,0,4,0,0,0,0,0,4,2,2,4,0,0,4,1],
-  [1,0,0,4,0,0,0,0,0,4,2,2,4,0,0,1],
-  [1,0,0,0,0,4,0,0,0,4,2,2,4,0,4,1],
-  [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-];
-const BLOCK = [1, 2, 4];   // afegeix el 4: no pots entrar a les cases
-
-
-  */
   
   const PLACES = {
     10: { name: "Catedral", img: "/img/catedral.jpg", video: "/video/catedral.mp4", text: "The iconic cathedral of the city.", activity: "Climb 100 stairs!" },
     11: { name: "Pont Eiffel", img: "/img/pont.jpg", video: "/video/pont.mp4", text: "Designed by the same as the Eiffel Tower", activity: "Cross the red bridge!"},
     12: { name: "Cul de la Lleona", img: "/img/lleona.jpg", video: "/video/lleona.mp4", text: "The emblematic sculture of the city.", activity: "Kiss her ass!" },
     13: { name: "Parc de la Devesa", img: "/img/devesa.jpg", video: "/video/devesa.mp4", text: "The big park of the city.", activity: "Stroll through the gardens!" },
+    14: { name: "River Houses", img: "/img/cases.jpg", video: "/video/cases.mp4", text: "The iconic houses touching the river.", activity: "Take a selfie with the colorfull houses!" },
   };
 
 function Game({onSelfie}){
