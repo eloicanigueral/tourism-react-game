@@ -1,28 +1,97 @@
-:root{ --bg: #000; --text: #fff; --col: 16;}
+:root{ --bg: #1A1C20; --text: #E4E6EB; --col: 16; --cell_size: 60px;}
+
+h1{
+  color: var(--text);
+  font-weight: bold;
+  text-decoration: underline;
+}
 
 body{
-  min-height: 100vh;
+  min-height: 100vh; /*nose si cal...*/
   background: var(--bg);
   color: var(--text);
   padding: 20px;
 }
 
-h1{
-  text-decoration: underline;
-}
-
-button{ /*copio lu q vaig verue en un reel pq sembli que s'apreta de veritat...*/
-  /* font-size: 28px; */
+button{ /*copied from a reel to look like a real pressed button*/
+  font-size: 15px; 
   padding: 14px 28px;
   border: none;
-  border-radius: 12px; /*no acabo d entdenre el pq pero li fa com un borde guapo amb sombra.. aa pq no tenia el border none...*/
-  box-shadow: 0 8px 0 darkred; /*la sombra*/
+  border-radius: 12px;
+  box-shadow: 0 8px 0 darkred; /*x, y, strength, color*/
   background: tomato;
   color: white;
 }
 button:active{
-  box-shadow: none;
+  box-shadow: none; /*we quit the shadow and translate the button making the effect of being pressed*/
   transform: translateY(8px);
+}
+
+video{
+  margin-top: 30px;
+  height: 500px;
+  width: 300px;
+  background-color: red;
+}
+
+
+.map { 
+  display: grid; /*to show the matrix as a grid...*/
+  grid-template-columns: repeat(var(--col), var(--cell_size)); /*with the desired columns and size*/
+  background-image: url(/img/mapa.jpg); /*to be able to see the map...*/
+  background-size: 100% 100%; /*to adapt the image to its size*/
+}
+
+.casella {   
+  width: var(--cell_size);
+  height: var(--cell_size);
+  display: flex; /*to be able to center the player*/
+  align-items: center;
+  justify-content: center;
+  font-size: 40px; /*clar pel ninot q tinc ara.. canviar*/
+}
+
+.game {
+  display: flex; /*to be able to show the game as column with the video*/
+  gap: 40px; 
+  align-items: flex-start; /*noooooooooooooooooooooooooooooose que fa.. no es necessari.... */
+}
+
+
+
+.rolls { /*every "paper"*/
+  display: flex; 
+  gap: 30px; 
+  flex-wrap: wrap; /*one row below the other..*/
+}
+
+/*revisar toooot aixo de les footos!!!!!!!!!!!!!!!!!!*/
+.photo {
+  position: relative;
+  background: white;
+  color: #222;
+  padding: 10px 10px 16px;
+  width: 180px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  transform: rotate(-2deg);
+}
+
+.photo:nth-child(even) { /*per tenir com aixi mig tort, un cap a un costat i laltre cap a l'altre*/
+  transform: rotate(2deg); 
+}
+.photo:hover{ /*nose si sha d fer aixi peroo es lunica forma q he trovat... nose com posarho com a dins de les de dalt.. amb @ O ALGO?*/
+  transform: rotate(2deg);
+}
+.photo:nth-child(even):hover {
+  transform: rotate(-2deg); 
+}
+
+.photo img { 
+  margin-top: 10px;
+  width: 100%; /*la foto s'adapta a la mida de el .photo...*/
+  aspect-ratio: 1/1; /*pq mantinguin totes les fotos la mateixa mida... i quadrada*/
+  object-fit: cover; /*pq no es deformin al retallarles/adaptarles, que sensenyi lu que hi quep*/
+  display: block; /*pq es guardi el seu espai i no ocupi de mes ni de menys*/
 }
 
 .X{
@@ -39,109 +108,21 @@ button:active{
   transform: none;
 }
 
-.main{ /*nose si ho fare servir.. pero es per poder posar com per columnes coses al costat...*/
-  display:flex;
-  gap: 20px;
-  align-items: flex-start;
-  flex-wrap: wrap;
-}
-
-#board{ /*com el centro????....*/
-  /* flex: 1 1 30px; /*NOSE QUE FA AIXOO!! */
-  width: 400px;
-  height: 200px;
-  background-color: red;
-}
 
 
-.map { 
-  display: grid; 
-  grid-template-columns: repeat(var(--col), 60px); /*aixo canviar a constants.. NxN (4) iii mida blocs*/
-  background-image: url(/img/mapa.jpg);
-  background-size: 100% 100%; 
-}
-.casella {   
-  width: 60px;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 40px; /*clar pel ninot q tinc ara.. canviar*/
-}
-
-/*colors a la casella.. encara he de posar be i tal... i aliugal en algu posar foto
-.t0 { background: green; }
-.t1 { background: brown; }
-.t10, .t11, .t12 , .t13, .t14 { background: gold; }   /* monument 
-.t2 { background: blue; }
-.t3 { background: brown; } */
-
-.flash { /*per fer el "flash"*/
+.flash { /*for the "flash" effect*/
   position: fixed;
-  inset: 0; /*fixed i inset per ocupar tooota la pagina/finestra*/
-  background: white; /*fons blanc...*/
-  animation: flash 0.3s forwards; /*animacio pq no es mantingui.. pq faci com degraadt, vol dir.. crida la animacio flash, que dura 0.3s ii es queda a l'ultim valor (forward)*/
+  inset: 0; /*fixed & inset to apply to the whole window*/
+  background: white;
+  animation: flash 0.3s; /*animation to diffumine it.. -> call the animation flash, which lasts 300ms*/
 }
-
-@keyframes flash { /*quan l'element apareix.. es fa aixo:*/
+@keyframes flash { /*when the element appears it does this:*/
   from { opacity: 0.9; }
   to   { opacity: 0; }
 }
 
-/*revisar que fa tot.. entendre i posar tot be:*/
-
-.game {  /*nose que es ni que fa...cal en vd?? es lu que agafa tot el game*/
-  display: flex; 
-  gap: 20px; 
-  align-items: flex-start; 
-}
-
-.info { 
-  flex: 1; 
-}
-
-.rolls { /*cada "paper"*/
-  display: flex; 
-  gap: 20px; 
-  flex-wrap: wrap; /*wrap pq si no hi caben pues es posin a una fila ensota...*/
-}
-
-.photo {
-  position: relative;
-  background: white;
-  color: #222;
-  padding: 10px 10px 16px;
-  width: 180px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-  transform: rotate(-2deg);
-}
-
-.photo:nth-child(even) { /*per tenir com aixi mig tort, un cap a un costat i laltre cap a l'altre*/
-  transform: rotate(3deg); 
-}
-.photo:hover{ /*nose si sha d fer aixi peroo es lunica forma q he trovat... nose com posarho com a dins de les de dalt.. amb @ O ALGO?*/
-  transform: rotate(2deg);
-}
-.photo:nth-child(even):hover {
-  transform: rotate(-3deg); 
-}
 
 
-.photo img { 
-  margin-top: 10px;
-  width: 100%; /*la foto s'adapta a la mida de el .photo...*/
-  aspect-ratio: 1/1; /*pq mantinguin totes les fotos la mateixa mida... i quadrada*/
-  object-fit: cover; /*pq no es deformin al retallarles/adaptarles, que sensenyi lu que hi quep*/
-  display: block; /*pq es guardi el seu espai i no ocupi de mes ni de menys*/
-}
-
-
-video{
-  margin-top: 30px;
-  height: 500px;
-  width: 300px;
-  background-color: red;
-}
 /*tot axio chat:*/
 /*
 .mapa {

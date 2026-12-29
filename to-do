@@ -16,3 +16,15 @@ les fotos editades (selfies)
 
 fer que sadapti a la pantalla.. tot en una sola vista.. sense scroll
 tota la UI mes maca.. color d fons i botons i tipus de lletra...
+
+falta fer tota la memoria.... o luq siugi
+mirar lude les key a tots.. a game i gallery.. nose si cal....
+
+add music and a flash/foto sound when taking the photo
+tenia un 
+.info{
+  flex: 1;
+}
+peroo no fa res no???
+
+si faig el mapa molt petit.. llavors canvia la mdia a la q apareix un video o algo.. supoo q  he d canviar coses ah es pel flex-start.. ara lhe descomentat...

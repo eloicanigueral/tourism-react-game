@@ -34,6 +34,7 @@ function App() {
         <p>Take selfies with the Girona emblematic sites</p>
 
           <Game onSelfie={addPhoto}/>
+          <br></br>
           <p>Move by clicking or keyboard arrows/ASWD</p>
           <button onClick={removeAll}>Delete all photos</button>
           <Gallery photos={photos} onRemove={removePhoto}/>
