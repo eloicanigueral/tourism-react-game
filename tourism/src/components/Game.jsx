@@ -125,7 +125,7 @@ function Game({onSelfie}){
                         {/* //pel css.. posem que es class casella, i assobre de tipus X (del color.. =tX)
                         // el key es per saber quin elment estem tractant, per identificar lelement d la llista */}
                         {player.row === r && player.col === c && (
-                            <img src="/img/ninot.png" className="player" alt="J" />
+                            <img src="/img/ninot.png" className="player" alt="🧍" />
                         )} {/*per inicialitzarf el ninot...*/}
                     </div>
                 ))
