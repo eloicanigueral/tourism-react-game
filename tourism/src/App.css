@@ -93,7 +93,7 @@ video{
 .photo img { 
   margin-top: 10px;
   width: 100%; /*la foto s'adapta a la mida de el .photo...*/
-  aspect-ratio: 1/1; /*pq mantinguin totes les fotos la mateixa mida... i quadrada*/
+  aspect-ratio: 4/5; /*pq mantinguin totes les fotos la mateixa mida... i quadrada*/
   object-fit: cover; /*pq no es deformin al retallarles/adaptarles, que sensenyi lu que hi quep*/
   display: block; /*pq es guardi el seu espai i no ocupi de mes ni de menys*/
 }

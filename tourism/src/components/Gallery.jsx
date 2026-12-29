@@ -10,7 +10,7 @@ function Gallery({photos, onRemove}) { //unpack props
                     <img src={p.place.img} alt={p.place.name} />
                     <strong>{p.place.name}</strong>
                     <p>{p.place.activity}</p>
-                    <button onClick={() => onRemove(p.id)}>Delete</button>
+                    {/*<button onClick={() => onRemove(p.id)}>Delete</button>*/}
                 </div>
                 ))}
             </div>

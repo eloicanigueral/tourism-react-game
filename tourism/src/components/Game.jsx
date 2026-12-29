@@ -19,11 +19,11 @@ const MAP = [
   const BLOCK = [1, 2]; //forbidden to pass trough or stay on a wall or in the water
   
   const PLACES = {
-    10: { name: "Catedral", img: "/img/catedral.jpg", video: "/video/catedral.mp4", text: "The iconic cathedral of the city.", activity: "Climb 100 stairs!" },
-    11: { name: "Pont Eiffel", img: "/img/pont.jpg", video: "/video/pont.mp4", text: "Designed by the same as the Eiffel Tower", activity: "Cross the red bridge!"},
-    12: { name: "Cul de la Lleona", img: "/img/lleona.jpg", video: "/video/lleona.mp4", text: "The emblematic sculture of the city.", activity: "Kiss her ass!" },
-    13: { name: "Parc de la Devesa", img: "/img/devesa.jpg", video: "/video/devesa.mp4", text: "The big park of the city full of 'plataners'.", activity: "Stroll through the gardens!" },
-    14: { name: "River Houses", img: "/img/cases.jpg", video: "/video/cases.mp4", text: "The iconic houses touching the river.", activity: "Take a selfie with the colorfull houses!" },
+    10: { name: "Catedral", img: "/img/selfiecatedral.jpg", video: "/video/catedral.mp4", text: "The iconic cathedral of the city.", activity: "Climb 100 stairs!" },
+    11: { name: "Pont Eiffel", img: "/img/selfieeiffel.jpg", video: "/video/pont.mp4", text: "Designed by the same as the Eiffel Tower", activity: "Cross the red bridge!"},
+    12: { name: "Cul de la Lleona", img: "/img/selfielleona.jpg", video: "/video/lleona.mp4", text: "The emblematic sculture of the city.", activity: "Kiss her ass!" },
+    13: { name: "Parc de la Devesa", img: "/img/selfiedevesa.jpg", video: "/video/devesa.mp4", text: "The big park of the city full of 'plataners'.", activity: "Stroll through the gardens!" },
+    14: { name: "River Houses", img: "/img/selfiecases.jpg", video: "/video/cases.mp4", text: "The iconic houses touching the river.", activity: "Take a selfie with the colorfull houses!" },
   };
 
 
