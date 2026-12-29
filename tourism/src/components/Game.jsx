@@ -124,7 +124,9 @@ function Game({onSelfie}){
                     <div key={`${r}-${c}`} className={`casella t${type}`} onClick={()=>goTo(r,c)}>  {/**vale si potser si q cal calr pel "togo" peroo la key no.. o el class no */}
                         {/* //pel css.. posem que es class casella, i assobre de tipus X (del color.. =tX)
                         // el key es per saber quin elment estem tractant, per identificar lelement d la llista */}
-                        {player.row === r && player.col === c && "🧍"} {/*per inicialitzarf el ninot...*/}
+                        {player.row === r && player.col === c && (
+                            <img src="/img/ninot.png" className="player" alt="J" />
+                        )} {/*per inicialitzarf el ninot...*/}
                     </div>
                 ))
             )}
