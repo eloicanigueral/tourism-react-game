@@ -133,10 +133,11 @@ function Game({onSelfie}){
         </div>
 
         <aside className="info">
-        <p>{place ? place.name : "Move to discover Girona"}</p>
+        <p>{place ? <b><u>{place.name}</u></b> : "Move to discover Girona"}</p>
         {place && (  <>    {/** aixi nomes s'ensenya quan estem en un place */}
-            <button onClick={takeSelfie}>Take a selfie in {place.name}</button>
+            <p> {place.text} </p>
             <video  src={place.video} autoplay muted loop controls/> {/**nose si he de posar key={place.video}, i el control ĺhauria d treure.. preoo esq no fa autoplay... */}
+            <button onClick={takeSelfie}>Take a selfie in {place.name}</button>
         </>)}
         </aside>
 

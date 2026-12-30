@@ -2,8 +2,9 @@
 To Do:
 
 - [ ] fer que el video funcioni i faci autoplay
-- [ ] lu de text no ho faig servir enlloc... 
-        posar tb el place.text i place.activity al costat del mapa?? oo ocupa massa... posar com text i descripcio dels llocs o algo ??..
+    vale he de mirar quina mida tenen els videos verticals...
+    iii llavors adaptar que sigui una mida fixa tot... pq es mou lu d baix i tal
+    tipu el game es tot una cosa amb dos columnes.. doncs fixar la seva mdia
 - [ ] audio de fons (algun amb bucle?...) ii posar un boto de mute aliugal...
     add music and a flash/foto sound when taking the photo
 
