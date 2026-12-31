@@ -1,16 +1,21 @@
-:root{ --bg: #1A1C20; --text: #E4E6EB; --col: 16; --cell_size: 60px;}
+:root{ 
+  --bg: #1A1C20; --text: #E4E6EB; --col: 16;  
+  --cell_size: min(calc((100vh - 300px) / 10), calc((100vw - 380px) / 16)); /*ok.. AI give me this to make the game size to change depending on the screen size*/
+}
 
 h1{
   color: var(--text);
   font-weight: bold;
   text-decoration: underline;
+  font-size: 32px;
+  margin: 0;
 }
 
 body{
-  min-height: 100vh; /*nose si cal...*/
+  padding: 0;
+  margin: 0;
   background: var(--bg);
   color: var(--text);
-  padding: 20px;
 }
 
 button{ /*copied from a reel to look like a real pressed button*/
@@ -28,15 +33,12 @@ button:active{
 }
 
 video{
-  margin-top: 10px;
+  /* margin-top: 10px;
   margin-bottom: 10px;
   width: 100%;
-  aspect-ratio: 9/16;
-}
+  aspect-ratio: 9/16; */
 
-.info{
-  flex: none;
-  width: 280px;
+  height: 35vh; width: auto; aspect-ratio: 9 / 16; display: block; margin: 10px auto; 
 }
 
 .player{
@@ -61,11 +63,23 @@ video{
 }
 
 .game {
-  display: flex; /*to be able to show the game as column with the video*/
+/*  display: flex; /*to be able to show the game as column with the video
   gap: 40px; 
   align-items: flex-start; /*noooooooooooooooooooooooooooooose que fa.. no es necessari.... */
+
+  flex: 1;
+  min-height: 0;          /* sense això, un fill flex no es deixa encongir */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
 }
 
+.info{ /*the <aside>*/
+  flex: none;
+  width: 280px;
+  text-align: left; overflow-y: auto; max-height: calc(var(--cell_size) * 10);
+}
 
 
 .rolls { /*every "paper"*/
@@ -103,7 +117,12 @@ video{
   display: block; /*pq es guardi el seu espai i no ocupi de mes ni de menys*/
 }
 
+.photo p { 
+  font-size: 12px; /*canviar???..................*/
+}
+
 .X{
+  font-weight: bold;
   position: absolute;
   top: 4px;
   right: 6px;
