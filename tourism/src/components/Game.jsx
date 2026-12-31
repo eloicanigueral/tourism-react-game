@@ -28,7 +28,7 @@ const MAP = [
 
 
 
-function Game({onSelfie}){
+function Game({onSelfie, muted}){
 
     const [player, setPlayer] = useState({row:1, col:1});  /*declare and initializate player*/
     //segur d aixo d abaix?.. no es pot posar temporitzador al css ooo desde el js? -----------------------------------------------------
@@ -70,7 +70,7 @@ function Game({onSelfie}){
 
 
     const takeSelfie = () => { 
-        //if(!place) return; //only has to work if we are on a monument
+        if (!muted) new Audio("/audio/click2.mp3").play();
         onSelfie(place); //indicate the place we want the selfie at
         setFlash(true);  //activate the flash (all the screen white)
         setTimeout(()=>setFlash(false),300); //after 300ms we desactivate the flash
@@ -136,7 +136,7 @@ function Game({onSelfie}){
         {place ? (  <>    {/** aixi nomes s'ensenya quan estem en un place */}
                     <b><u>{place.name}</u></b>
                     <p> {place.text} </p>
-                    <video  src={place.video} autoplay muted loop controls/> {/**nose si he de posar key={place.video}, i el control ĺhauria d treure.. preoo esq no fa autoplay... */}
+                    <video  src={place.video} autoPlay muted loop/> {/**nose si he de posar key={place.video}, i el control ĺhauria d treure.. preoo esq no fa autoplay... */}
                     <button onClick={takeSelfie}>Take a selfie in <u>{place.name}</u>   (<b><i>E</i></b>)</button>
                 </>) : (<> {/**si no hi som.. mostrem el seguent: */}
                         <u>Move to discover Girona</u>
