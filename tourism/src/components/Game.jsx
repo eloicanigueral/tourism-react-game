@@ -133,12 +133,27 @@ function Game({onSelfie}){
         </div>
 
         <aside className="info">
-        <p>{place ? <b><u>{place.name}</u></b> : "Move to discover Girona"}</p>
-        {place && (  <>    {/** aixi nomes s'ensenya quan estem en un place */}
-            <p> {place.text} </p>
-            <video  src={place.video} autoplay muted loop controls/> {/**nose si he de posar key={place.video}, i el control ĺhauria d treure.. preoo esq no fa autoplay... */}
-            <button onClick={takeSelfie}>Take a selfie in {place.name}</button>
-        </>)}
+        {place ? (  <>    {/** aixi nomes s'ensenya quan estem en un place */}
+                    <b><u>{place.name}</u></b>
+                    <p> {place.text} </p>
+                    <video  src={place.video} autoplay muted loop controls/> {/**nose si he de posar key={place.video}, i el control ĺhauria d treure.. preoo esq no fa autoplay... */}
+                    <button onClick={takeSelfie}>Take a selfie in <u>{place.name}</u>   (<b><i>E</i></b>)</button>
+                </>) : (<> {/**si no hi som.. mostrem el seguent: */}
+                        <u>Move to discover Girona</u>
+                        {/**intentar fer algun breack aqui per posar distancia o algo no??.. */}
+                        <ul>
+                            <p>To move you can:</p>
+                            <li>Use the keyboard (ASWD or arrows)</li>
+                            <li>Click on the destination</li>
+                        </ul>
+                        <br></br>
+                        <p>When you arrive on a touristic place, here you will see a button to take a selfie</p>
+                        <p>You can take the selfie throught the keyboard with the letter "<b>E</b>", or by touching the button</p>
+
+                        <br></br>
+                        <p>You cannot move or stay on the river or the (muralla) neither</p>
+                        
+                </>)}
         </aside>
 
         {flash && <div className="flash" />} {/**quan flash sigui true.. posem un div que ocupi tota la pantalla i sigui blanc (css) */}

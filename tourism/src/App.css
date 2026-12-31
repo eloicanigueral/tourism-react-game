@@ -30,9 +30,13 @@ button:active{
 video{
   margin-top: 10px;
   margin-bottom: 10px;
-  height: 500px;
-  width: 300px;
-  background-color: red;
+  width: 100%;
+  aspect-ratio: 9/16;
+}
+
+.info{
+  flex: none;
+  width: 280px;
 }
 
 .player{
