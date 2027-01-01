@@ -1,8 +1,5 @@
 import {useState, useEffect} from "react";
 
-
-//pel mapa primer he creat una graella 16x10 amb tot de herba.. (0)... llavors he posat la muralla al voltant, el riu i els espais emblematics
-//finalment, un cop tot funcionava, al gimp he recreat el mapa amb pixels i he col·locat imatges reals de diversos punts
 // 0 free | 1 mur | 2 riu | 10 catedral | 11 pont Eiffel | 12 lleona | 13 la devesa | 14 cases del riu
 const MAP = [
     [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
