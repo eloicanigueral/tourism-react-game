@@ -1,8 +1,9 @@
 
-function Gallery({photos, onRemove}) { //unpack props
+function Gallery({photos, onRemove, onRemAll}) { //unpack props
     return (
         <>
-            <h3>Camera roll ({photos.length})</h3>
+            <h3>Camera roll ({photos.length})   <button onClick={onRemAll}>Delete all photos</button></h3>
+    
             <div className="rolls">
                 {photos.map(p => (
                 <div key={p.id} className="photo">    

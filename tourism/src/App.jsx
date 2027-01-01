@@ -23,12 +23,13 @@ function App() {
         <Music muted={muted} setMuted={setMuted}/>
         <h1>Visit Girona</h1>
         <p>Take selfies with the Girona emblematic sites</p>
+        <br></br>
+        
+        <Game onSelfie={addPhoto} muted={muted}/>
+        <br></br>
+        <p>Move by clicking or keyboard arrows/ASWD</p>
 
-          <Game onSelfie={addPhoto} muted={muted}/>
-          <br></br>
-          <p>Move by clicking or keyboard arrows/ASWD</p>
-          <button onClick={removeAll}>Delete all photos</button>
-          <Gallery photos={photos} onRemove={removePhoto}/>
+        <Gallery photos={photos} onRemove={removePhoto} onRemAll={removeAll}/>
 
 
        <br/>

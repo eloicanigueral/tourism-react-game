@@ -49,8 +49,8 @@ function Game({onSelfie, muted}){
                 const fila = MAP[row];
                 if(fila === undefined) return p; /*if we pretend to go outside the map, we don't move and return the actual position*/
                 
-                const casella = fila[col];
-                if(casella === undefined || BLOCK.includes(casella)) return p; //"includes" is like a .find()
+                const cell = fila[col];
+                if(cell === undefined || BLOCK.includes(cell)) return p; //"includes" is like a .find()
                                                     
                 return {row,col};
             });
@@ -87,77 +87,48 @@ function Game({onSelfie, muted}){
 
 
     return (
-    //     {MAP.map((fila, r) =>
-    //       fila.map((tipus, c) => (
-    //         <div key={`${r}-${c}`} className={`casella t${tipus}`} />
-    //       ))
-    //     )}
-    //     <div
-    //       className="player"
-    //       style={{ left: player.col * CASELLA, top: player.row * CASELLA }}
-    //     >
-    //       🧍
-    //     </div>
-    //     {flash && <div className="flash" />}
-    //   </div>
+        <div className="game">
+            <div className="map"> {/**buabuabuabaaa.. que ara no se netejar aixo.. nose ben be com funciona tampoc. nose que son les coses d dins del .map.. el type no el necesito ja.. el puc borrar... i la key jo c rec q no cal...... */}
+                {MAP.map((row, r)=> //is like a for.. this would be the "i"
+                    row.map((type, c)=>( //and this the "j"
+                        <div key={`${r}-${c}`} className={`cell t${type}`} onClick={()=>goTo(r,c)}>  {/**vale si potser si q cal calr pel "togo" peroo la key no.. o el class no */}
+                            {/* //pel css.. posem que es class casella, i assobre de tipus X (del color.. =tX)
+                            // el key es per saber quin elment estem tractant, per identificar lelement d la llista */}
+                            {player.row === r && player.col === c && (
+                                <img src="/img/player.png" className="player" alt="🧍" />
+                            )} {/*to "draw" the player*/}
+                        </div>
+                    ))
+                )}
+            </div>
 
-    //   <aside className="info">
-    //     {place ? (
-    //       <>
-    //         <h2>{place.name}</h2>
-    //         <p>{place.text}</p>
-    //         <p><strong>Activitat:</strong> {place.activity}</p>
-    //         <button onClick={takeSelfie}>📸 Selfie (E)</button>
-    //       </>
-    //     ) : (
-    //       <p>Mou-te amb WASD o les fletxes per descobrir Girona.</p>
-    //     )}
-    //   </aside>
-    // </div>
+            <aside className="info">
+            {place ? (<div className="place"> {/**if we are on a place, show a video and be able to take a selfie*/}
+                        <video src={place.video} autoPlay muted loop />
+                        <div>
+                            <b><u>{place.name}</u></b>
+                            <p>{place.text}</p>
+                            <button className="selfie" onClick={takeSelfie}>Take a selfie (<b>E</b>)</button>
+                        </div>
+                    </div>) : (<> {/**if we aren't in any place, we show the instructions: */}
+                            <u>Move to discover Girona</u>
+                            <ul>
+                                <p>To move you can:</p>
+                                <li>Use the keyboard (ASWD or arrows)</li>
+                                <li>Click on the destination</li>
+                            </ul>
+                            <br></br>
+                            <p>When you arrive on a touristic place, here you will see a button to take a selfie</p>
+                            <p>You can take the selfie throught the keyboard with the letter "<b>E</b>", or by touching the button</p>
 
+                            <br></br>
+                            <p>You cannot move or stay on the river or the (muralla) neither</p>
+                            
+                    </>)}
+            </aside>
 
-    <div className="game">
-        <div className="map">
-            {/** emmmmmmmmmmmmmmmmmmmmmm en vd cal aquest for aqui o era nomes pel css oo klk????......................................---------------- */}
-            {MAP.map((row, r)=> //is like a for.. this would be the "i"
-                row.map((type, c)=>( //and this the "j"
-                    <div key={`${r}-${c}`} className={`casella t${type}`} onClick={()=>goTo(r,c)}>  {/**vale si potser si q cal calr pel "togo" peroo la key no.. o el class no */}
-                        {/* //pel css.. posem que es class casella, i assobre de tipus X (del color.. =tX)
-                        // el key es per saber quin elment estem tractant, per identificar lelement d la llista */}
-                        {player.row === r && player.col === c && (
-                            <img src="/img/ninot.png" className="player" alt="🧍" />
-                        )} {/*per inicialitzarf el ninot...*/}
-                    </div>
-                ))
-            )}
+            {flash && <div className="flash" />} {/**when flash==true.. we put a div for the (css) */}
         </div>
-
-        <aside className="info">
-        {place ? (  <>    {/** aixi nomes s'ensenya quan estem en un place */}
-                    <b><u>{place.name}</u></b>
-                    <p> {place.text} </p>
-                    <video  src={place.video} autoPlay muted loop/> {/**nose si he de posar key={place.video}, i el control ĺhauria d treure.. preoo esq no fa autoplay... */}
-                    <button onClick={takeSelfie}>Take a selfie in <u>{place.name}</u>   (<b><i>E</i></b>)</button>
-                </>) : (<> {/**si no hi som.. mostrem el seguent: */}
-                        <u>Move to discover Girona</u>
-                        {/**intentar fer algun breack aqui per posar distancia o algo no??.. */}
-                        <ul>
-                            <p>To move you can:</p>
-                            <li>Use the keyboard (ASWD or arrows)</li>
-                            <li>Click on the destination</li>
-                        </ul>
-                        <br></br>
-                        <p>When you arrive on a touristic place, here you will see a button to take a selfie</p>
-                        <p>You can take the selfie throught the keyboard with the letter "<b>E</b>", or by touching the button</p>
-
-                        <br></br>
-                        <p>You cannot move or stay on the river or the (muralla) neither</p>
-                        
-                </>)}
-        </aside>
-
-        {flash && <div className="flash" />} {/**quan flash sigui true.. posem un div que ocupi tota la pantalla i sigui blanc (css) */}
-    </div>
       );
 }
 

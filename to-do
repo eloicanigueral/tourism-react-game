@@ -1,11 +1,6 @@
 
 To Do:
 
-- [ ] fer que el video funcioni i faci autoplay
-    vale he de mirar quina mida tenen els videos verticals...
-    iii llavors adaptar que sigui una mida fixa tot... pq es mou lu d baix i tal
-    tipu el game es tot una cosa amb dos columnes.. doncs fixar la seva mdia
-
 - [ ] REVISAR TOTS ELS PESOS DE LES FOTSO I REDUIR!!!!!!!!1
 - [ ] que quan puguem fer el selfie que surti enel ninot o algun lloc q amb la e tb es pot fer.. nocal clicar els botons
     fer que surti algo sota el personatge quan ens apropem o poguem fer un selfie iiii indicar que amb la e es pot tambe
@@ -15,9 +10,9 @@ To Do:
 
 - [ ] netejar codi (jsx) de comentaris i tal..  iii tot en angles  
     lu altre nomes falta:
-         game mirar el return
-         mirar tot el index.css (i fer que ocupi tota la pantalla... pero centrat i tal..)
-         de app.css nomes la ultima part de les fotos (aver com puc fer quadrades...) iii lu comentat de chhat.
+         de app.css nomes la ultima part ... mirar lees fotos lu de rotate i tal...
+         netejar el bucle del map del game.jsx!!!!!!!!!!!!!!!
+         millorar el "text per defecte" del aside.... a game.jsx
 - [ ] mirar lude les key a tots.. a game i gallery.. nose si cal....
 
 

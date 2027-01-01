@@ -1,6 +1,7 @@
 :root{ 
-  --bg: #1A1C20; --text: #E4E6EB; --col: 16;  
-  --cell_size: min(calc((100vh - 300px) / 10), calc((100vw - 380px) / 16)); /*ok.. AI give me this to make the game size to change depending on the screen size*/
+  --bg: #1A1C20; --text: #E4E6EB; --col: 16; --row:10;  
+  --but: #2c2f36; --hover_but: #3a3e47;
+  --cell_size: clamp(28px, min(calc((100vh - 300px) / 10), calc((100vw - 340px) / 22)), 64px); /*ok.. AI give me this for the board size depending on the screen size*/
 }
 
 h1{
@@ -8,97 +9,136 @@ h1{
   font-weight: bold;
   text-decoration: underline;
   font-size: 32px;
-  margin: 0;
+  margin: 8px 0;
+}
+
+h3 button{ /*button for delete all the photos*/
+  font-size: 12px;
+  border-radius: 10px;
+  padding: 6px;
+  margin-left: 10px;
 }
 
 body{
-  padding: 0;
-  margin: 0;
   background: var(--bg);
   color: var(--text);
 }
 
-button{ /*copied from a reel to look like a real pressed button*/
+/* button{ /*copied from a reel to look like a real pressed button -> I applied this on the Selfie button
   font-size: 15px; 
   padding: 14px 28px;
   border: none;
   border-radius: 12px;
-  box-shadow: 0 8px 0 darkred; /*x, y, strength, color*/
+  box-shadow: 0 8px 0 darkred; /*x, y, strength, color
   background: tomato;
   color: white;
 }
 button:active{
-  box-shadow: none; /*we quit the shadow and translate the button making the effect of being pressed*/
+  box-shadow: none; /*we quit the shadow and translate the button making the effect of being pressed
   transform: translateY(8px);
+} */
+
+button{
+  font-size: 15px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--but);
+  color: var(--text);
+  cursor: pointer;
 }
+button:hover { background: var(--hover_but); }
 
-video{
-  /* margin-top: 10px;
-  margin-bottom: 10px;
-  width: 100%;
-  aspect-ratio: 9/16; */
 
-  height: 35vh; width: auto; aspect-ratio: 9 / 16; display: block; margin: 10px auto; 
+.mute{ /*mute button*/
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 13px;
+  padding: 6px 12px;
 }
 
 .player{
-  width: 105%; /*to fill all the cell*/
-  height: 105%;
+  width: 85%; /*to fill the cell*/
+  height: 85%;
 }
 
-.map { 
+.map{ 
   display: grid; /*to show the matrix as a grid...*/
   grid-template-columns: repeat(var(--col), var(--cell_size)); /*with the desired columns and size*/
   background-image: url(/img/mapa.jpg); /*to be able to see the map...*/
-  background-size: 100% 100%; /*to adapt the image to its size*/
+  background-size: 100%; /*to adapt the image to its size*/
 }
 
-.casella {   
+.cell{   
   width: var(--cell_size);
   height: var(--cell_size);
   display: flex; /*to be able to center the player*/
   align-items: center;
   justify-content: center;
-  font-size: 40px; /*clar pel ninot q tinc ara.. canviar*/
+  font-size: 80px; /*it the alt player is shown (is an emoji)*/
 }
 
-.game {
-/*  display: flex; /*to be able to show the game as column with the video
-  gap: 40px; 
-  align-items: flex-start; /*noooooooooooooooooooooooooooooose que fa.. no es necessari.... */
-
-  flex: 1;
-  min-height: 0;          /* sense això, un fill flex no es deixa encongir */
+.game{
   display: flex;
-  justify-content: center;
-  align-items: flex-start;
+  justify-content: center; /*center all in the middle of the page*/
   gap: 40px;
 }
 
 .info{ /*the <aside>*/
   flex: none;
-  width: 280px;
-  text-align: left; overflow-y: auto; max-height: calc(var(--cell_size) * 10);
+  height: calc(var(--cell_size) * var(--row)); /*the same size as the board...*/
+  width: calc(var(--cell_size)*var(--row) * 9/16 + 240px);  /* width has to be the height x the ratio; +240 px for the text*/
+  text-align: left;
+}
+
+.place{
+  display: flex;
+  gap: 20px;
+  height: 100%;
+}
+.place video{
+  height: 100%;
+  aspect-ratio: 9/16;  /*vercial videos have a 9/16 ratio*/
+  margin: 0;
+}
+.place div{
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.selfie{
+  padding: 10px;
+  border-radius: 10px;
+  background: #ffb703;
+  color: #1a1c20;
+  box-shadow: 0 8px 0 #b07a00;;
+}
+.selfie:hover { background: #ffb703; } /*bc if not it picks the grey color as default from the button*/
+.selfie:active{
+  box-shadow: none;
+  transform: translateY(8px); /*the effect of pressing down*/
 }
 
 
-.rolls { /*every "paper"*/
+.rolls{ /*every "paper"*/
   display: flex; 
   gap: 30px; 
   flex-wrap: wrap; /*one row below the other..*/
+  justify-content: center; /*starting from the center...*/
 }
 
-/*revisar toooot aixo de les footos!!!!!!!!!!!!!!!!!!*/
-.photo {
-  position: relative;
+
+.photo{
+  position: relative; /*no se pas gaire que fa.. crec q no es necessari...*/
   background: white;
   color: #222;
   padding: 10px 10px 16px;
   width: 180px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
   transform: rotate(-2deg);
 }
-
 .photo:nth-child(even) { /*per tenir com aixi mig tort, un cap a un costat i laltre cap a l'altre*/
   transform: rotate(2deg); 
 }
@@ -109,36 +149,38 @@ video{
   transform: rotate(-2deg); 
 }
 
-.photo img { 
-  margin-top: 10px;
+.photo img{ 
+  margin-top: 15px;
   width: 100%; /*la foto s'adapta a la mida de el .photo...*/
   aspect-ratio: 4/5; /*pq mantinguin totes les fotos la mateixa mida... i quadrada*/
   object-fit: cover; /*pq no es deformin al retallarles/adaptarles, que sensenyi lu que hi quep*/
   display: block; /*pq es guardi el seu espai i no ocupi de mes ni de menys*/
 }
 
-.photo p { 
+.photo p{ 
   font-size: 12px; /*canviar???..................*/
 }
 
 .X{
+  font-size: 16px;
   font-weight: bold;
   position: absolute;
-  top: 4px;
-  right: 6px;
+  top: 0;
+  right: 0;
   background-color: transparent;
   color: #000;
-  padding: 0;
+  padding: 4px 10px;
   border-radius: 0;
   box-shadow: none;
 }
-.X:active{
-  transform: none;
+.X:hover{
+  background: none;
+  color: rgb(199, 40, 40);
 }
 
 
 
-.flash { /*for the "flash" effect*/
+.flash{ /*for the "flash" effect*/
   position: fixed;
   inset: 0; /*fixed & inset to apply to the whole window*/
   background: white;
@@ -148,43 +190,3 @@ video{
   from { opacity: 0.9; }
   to   { opacity: 0; }
 }
-
-
-
-/*tot axio chat:*/
-/*
-.mapa {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(16, 48px);
-  width: 768px; height: 480px;
-  background-size: 100% 100%;
-}
-.casella { width: 48px; height: 48px; }
-.t1, .t2 { background: rgba(255, 0, 0, 0.3); }      /* bloquejat: debug /
-.t10, .t11, .t12 { background: rgba(255, 215, 0, 0.4); } /* monument: debug /
-
-.player {
-  position: absolute; width: 48px; height: 48px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 32px; pointer-events: none;
-  transition: left 0.12s, top 0.12s;
-}
-
-.flash {
-  position: absolute; inset: 0; background: #fff;
-  animation: flash 0.3s forwards; pointer-events: none;
-}
-@keyframes flash { from { opacity: 0.9; } to { opacity: 0; } }
-
-.info { flex: 1; min-width: 220px; }
-
-/* polaroids /
-.rolls { display: flex; gap: 20px; flex-wrap: wrap; }
-.photo {
-  background: #fff; color: #222; padding: 10px 10px 16px; width: 180px;
-  box-shadow: 0 4px 10px rgba(0,0,0,.5);
-  transform: rotate(-2deg);
-}
-.photo:nth-child(even) { transform: rotate(2deg); }
-.photo img { width: 100%; display: block; } */

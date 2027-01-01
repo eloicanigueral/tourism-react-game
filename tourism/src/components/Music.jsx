@@ -19,7 +19,7 @@ function Music({muted, setMuted}) {
   return (
     <>
       <audio ref={audioRef} src="/audio/bgmusic.mp3" loop /> {/**here, with the ref, we connect the ref (empty box) with the audio (the src) */}
-      <button onClick={toggle}>{muted ? "🔇 Sound off" : "🔊 Sound on"}</button>
+      <button className="mute" onClick={toggle}>{muted ? "🔇 Sound off" : "🔊 Sound on"}</button>
     </>
   );
 }
