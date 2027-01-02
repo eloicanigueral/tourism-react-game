@@ -1,22 +1,19 @@
 
 To Do:
 
-- [ ] REVISAR TOTS ELS PESOS DE LES FOTSO I REDUIR!!!!!!!!1
+- [x] REVISAR TOTS ELS PESOS DE LES FOTSO I REDUIR!!!!!!!!1
 - [ ] que quan puguem fer el selfie que surti enel ninot o algun lloc q amb la e tb es pot fer.. nocal clicar els botons
     fer que surti algo sota el personatge quan ens apropem o poguem fer un selfie iiii indicar que amb la e es pot tambe
-- [ ] fer que sadapti a la pantalla.. tot en una sola vista.. sense scroll
-        buuueno iii en general fer tota la UI mes maca.. color d fons i botons i tipus de lletra... i titol i nose mes coses
+- [ ] en general fer tota la UI mes maca.. color d fons i botons i tipus de lletra... i titol i nose mes coses
 
 
 - [ ] netejar codi (jsx) de comentaris i tal..  iii tot en angles  
-    lu altre nomes falta:
-         de app.css nomes la ultima part ... mirar lees fotos lu de rotate i tal...
-         netejar el bucle del map del game.jsx!!!!!!!!!!!!!!!
          millorar el "text per defecte" del aside.... a game.jsx
-- [ ] mirar lude les key a tots.. a game i gallery.. nose si cal....
+
 
 
 - [ ] aver el mapa es horrible.. peroo es lu millor que he pogut fer la vd..
+
 - [ ] el ninot faig que es mogui aixi com suau?? oo aixi graella per graella? supooso que seria aprofitar les mecaniques del rush hour?
 
 - [ ] falta fer tota la memoria.... o luq siugi
@@ -26,11 +23,3 @@ To Do:
      i tambe vaig crtear el ninot i els selfies editant petites coses del ninot per a cada foto
      seguidament vaig afegir un soroll per quan es fa la foto (el vaig treure de pixabay.com (que son lliures sense .llicencia), i de la mateixa manera un audio de fons)
      llavors tambe em vaig posar amb el video, que se'm va complicar una mica, perque no sem reproduia automaticament
-
-tenia un 
-.info{
-  flex: 1;
-}
-peroo no fa res no???
-
-si faig el mapa molt petit.. llavors canvia la mdia a la q apareix un video o algo.. supoo q  he d canviar coses ah es pel flex-start.. ara lhe descomentat...

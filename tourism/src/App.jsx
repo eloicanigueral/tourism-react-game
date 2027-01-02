@@ -14,7 +14,7 @@ function App() {
   
   const addPhoto = (place)=>
       setPhotos((prev) => //prev is the "photos" value (like all the array) //with the image given, add it to the list
-        [...prev, {id: imgID++, place}]);  //...prev copies all what we had on the list and then we add a new "pair" 
+        [{id: imgID++, place}, ...prev]);  //the new selfie, and "...prev" copies all what we had on the list
   const removePhoto = (id)=>setPhotos(prev => prev.filter(p => p.id !== id)); //filter keeps all we specified (all ids different as id...)
   const removeAll = () => setPhotos([]);
 
@@ -24,7 +24,7 @@ function App() {
         <h1>Visit Girona</h1>
         <p>Take selfies with the Girona emblematic sites</p>
         <br></br>
-        
+
         <Game onSelfie={addPhoto} muted={muted}/>
         <br></br>
         <p>Move by clicking or keyboard arrows/ASWD</p>

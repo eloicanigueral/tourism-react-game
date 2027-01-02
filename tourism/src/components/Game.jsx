@@ -85,12 +85,13 @@ function Game({onSelfie, muted}){
 
     return (
         <div className="game">
-            <div className="map"> {/**buabuabuabaaa.. que ara no se netejar aixo.. nose ben be com funciona tampoc. nose que son les coses d dins del .map.. el type no el necesito ja.. el puc borrar... i la key jo c rec q no cal...... */}
-                {MAP.map((row, r)=> //is like a for.. this would be the "i"
-                    row.map((type, c)=>( //and this the "j"
-                        <div key={`${r}-${c}`} className={`cell t${type}`} onClick={()=>goTo(r,c)}>  {/**vale si potser si q cal calr pel "togo" peroo la key no.. o el class no */}
-                            {/* //pel css.. posem que es class casella, i assobre de tipus X (del color.. =tX)
-                            // el key es per saber quin elment estem tractant, per identificar lelement d la llista */}
+            <div className="map"> {/*to draw the board, one div per cell of MAP (r=row, c=colunn)*/}
+                {MAP.map((row, r)=> //it would be like a for (r would be i).. row is the array for the row, and r would be the number of row
+                    row.map((type, c)=>( //here c would be j; the first value would be the value of the cell (the type), and c the number of column
+                        <div key={`${r}-${c}`} className={`cell t${type}`} onClick={()=>goTo(r,c)}> 
+                            {/* before using the map as a picture, i used to paint every div depending on its class (type), 
+                            now i use an image as a map, but in the App.css i still mantain the colors to the cells (comented)
+                            key is for telling React the unique "ID" for each child of the map == cell */}
                             {player.row === r && player.col === c && (
                                 <img src="/img/player.png" className="player" alt="🧍" />
                             )} {/*to "draw" the player*/}
@@ -108,18 +109,18 @@ function Game({onSelfie, muted}){
                             <button className="selfie" onClick={takeSelfie}>Take a selfie (<b>E</b>)</button>
                         </div>
                     </div>) : (<> {/**if we aren't in any place, we show the instructions: */}
-                            <u>Move to discover Girona</u>
-                            <ul>
-                                <p>To move you can:</p>
-                                <li>Use the keyboard (ASWD or arrows)</li>
-                                <li>Click on the destination</li>
-                            </ul>
-                            <br></br>
-                            <p>When you arrive on a touristic place, here you will see a button to take a selfie</p>
-                            <p>You can take the selfie throught the keyboard with the letter "<b>E</b>", or by touching the button</p>
-
-                            <br></br>
-                            <p>You cannot move or stay on the river or the (muralla) neither</p>
+                        <br></br><u><b>Move to discover Girona</b></u>
+                        <br></br><br></br>
+                        <p>To move you can:</p>
+                        <ul>
+                            <li>Use the keyboard (WASD or arrows)</li>
+                            <li>Click on the destination</li>
+                        </ul>
+                        <br></br>
+                        <p>When you arrive at a tourist spot, a button to take a selfie will appear here.</p>
+                        <p>You can take it with the "<b>E</b>" key or by clicking the button.</p>
+                        <br />
+                        <p>You can't cross the river or the city walls.</p>
                             
                     </>)}
             </aside>

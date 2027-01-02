@@ -1,7 +1,7 @@
 :root{ 
   --bg: #1A1C20; --text: #E4E6EB; --col: 16; --row:10;  
   --but: #2c2f36; --hover_but: #3a3e47;
-  --cell_size: clamp(28px, min(calc((100vh - 300px) / 10), calc((100vw - 340px) / 22)), 64px); /*ok.. AI give me this for the board size depending on the screen size*/
+  --cell_size: 50px;
 }
 
 h1{
@@ -22,6 +22,7 @@ h3 button{ /*button for delete all the photos*/
 body{
   background: var(--bg);
   color: var(--text);
+  
 }
 
 /* button{ /*copied from a reel to look like a real pressed button -> I applied this on the Selfie button
@@ -69,6 +70,13 @@ button:hover { background: var(--hover_but); }
   background-image: url(/img/mapa.jpg); /*to be able to see the map...*/
   background-size: 100%; /*to adapt the image to its size*/
 }
+
+/*was the first way to paint the map, now the picture is overposed*/
+/*decoment this to see the different divs and its colors*/
+/* .t0 { background: green; }
+.t1 { background: brown; }
+.t10, .t11, .t12 , .t13, .t14 { background: gold; }
+.t2 { background: blue; } */
 
 .cell{   
   width: var(--cell_size);
@@ -132,21 +140,20 @@ button:hover { background: var(--hover_but); }
 
 
 .photo{
-  position: relative; /*no se pas gaire que fa.. crec q no es necessari...*/
   background: white;
   color: #222;
   padding: 10px 10px 16px;
   width: 180px;
-  transform: rotate(-2deg);
+  transform: rotate(-1.5deg);
 }
 .photo:nth-child(even) { /*per tenir com aixi mig tort, un cap a un costat i laltre cap a l'altre*/
-  transform: rotate(2deg); 
+  transform: rotate(1.5deg); 
 }
 .photo:hover{ /*nose si sha d fer aixi peroo es lunica forma q he trovat... nose com posarho com a dins de les de dalt.. amb @ O ALGO?*/
-  transform: rotate(2deg);
+  transform: rotate(1deg);
 }
 .photo:nth-child(even):hover {
-  transform: rotate(-2deg); 
+  transform: rotate(-1deg); 
 }
 
 .photo img{ 
